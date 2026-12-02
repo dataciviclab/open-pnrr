@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-pnrr",
   "source_repo": "dataciviclab/open-pnrr",
-  "updated_at": "2026-11-24",
+  "updated_at": "2026-12-02",
   "gcs": {
     "clean": "year",
     "prefix": "open-pnrr/"
@@ -25,6 +25,94 @@
         "start": 2026,
         "end": 2026
       },
+      "columns": [
+        {
+          "name": "cup",
+          "type": "VARCHAR",
+          "role": "dimension",
+          "semantic_type": "cup_code"
+        },
+        {
+          "name": "id_intervento",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "titolo",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "soggetto_attuatore",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "amministrazione_titolare",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "fin_pnrr",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "fin_totale",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "n_cig",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "aggiudicato",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "pagato_pnrr",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "pagato_totale",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "pct_pagato_pnrr",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "stato_avanzamento",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "fase_iter",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "data_inizio_prevista",
+          "type": "DATE",
+          "role": "dimension"
+        },
+        {
+          "name": "data_fine_prevista",
+          "type": "DATE",
+          "role": "dimension"
+        },
+        {
+          "name": "data_fine_effettiva",
+          "type": "DATE",
+          "role": "dimension"
+        }
+      ],
       "mart_refs": [
         "pinqua__mart_pinqua_interventi",
         "pinqua__mart_pinqua_comuni",
@@ -34,7 +122,7 @@
         "pinqua__mart_pinqua_fisico"
       ],
       "last_run": {
-        "at": "2026-11-24T23:44:09.779475+00:00",
+        "at": "2026-12-02T01:19:56.698882+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -181,7 +269,7 @@
         "pnrr_avanzamento_indicatori__mart_per_submisura"
       ],
       "last_run": {
-        "at": "2026-11-24T23:46:22.214957+00:00",
+        "at": "2026-12-02T01:22:27.136136+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -315,7 +403,7 @@
         "pnrr_gare__mart_procedura"
       ],
       "last_run": {
-        "at": "2026-11-24T23:46:27.215208+00:00",
+        "at": "2026-12-02T01:22:32.990814+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -426,7 +514,7 @@
         "pnrr_indicatori_target__mart_per_submisura"
       ],
       "last_run": {
-        "at": "2026-11-24T23:46:40.349651+00:00",
+        "at": "2026-12-02T01:22:46.940664+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -573,7 +661,7 @@
         "pnrr_pagamenti__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-11-24T23:46:53.014006+00:00",
+        "at": "2026-12-02T01:23:00.811102+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -924,7 +1012,7 @@
         "pnrr_progetti__mart_stato_avanzamento"
       ],
       "last_run": {
-        "at": "2026-11-24T23:47:03.249612+00:00",
+        "at": "2026-12-02T01:23:12.081434+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1054,7 +1142,7 @@
         "pnrr_quadro_finanziario__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-11-24T23:47:33.166875+00:00",
+        "at": "2026-12-02T01:23:43.336287+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1166,7 +1254,7 @@
         "pnrr_tag_clima_digitale__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-11-24T23:47:37.420862+00:00",
+        "at": "2026-12-02T01:23:48.172873+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
