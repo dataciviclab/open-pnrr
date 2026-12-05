@@ -29,15 +29,18 @@ open-pnrr raccoglie i dati aperti pubblicati da [Italia Domani](https://www.ital
 
 ## Come accedere ai dati
 
-### 1. Via MCP (toolkit del Lab)
+### 1. Via MCP del Lab (`dataciviclab`)
 
-```sql
--- Quali progetti PNRR sono "In Corso" in Emilia-Ragna?
+```python
+find("PNRR progetti")
+explore("pnrr_progetti")
+gcs_query("pnrr_progetti", """
 SELECT cup, titolo_progetto, fin_pnrr
-FROM pnrr_progetti
+FROM _data
 WHERE stato_avanzamento = 'In Corso'
   AND soggetto_attuatore LIKE '%EMILIA%'
 ORDER BY fin_pnrr DESC
+""")
 ```
 
 ### 2. File parquet
