@@ -10,8 +10,8 @@ on:
     - cron: "0 6 1 * *"
   workflow_dispatch:
     inputs:
-      years:
-        description: "Anni (es. 2026 o all)"
+      datasets:
+        description: "Uno o più slug separati da virgola (o path del dataset.yml). Vuoto = tutti. Vedi ADR-002."
         required: false
         default: ""
 
@@ -26,6 +26,7 @@ jobs:
       # Lo schedule resta su run-command (tutti).
       detect-paths: "datasets compose"
       run-batch-command: "make run-batch"
+      datasets: ${{ inputs.datasets }}
       # Il server AEM/Akamai blocca i runner: HttpClient ritenta e all'ultimo
       # tentativo ripiega sul proxy se BLOCKED_SOURCE_PROXY è configurato.
       extra-env: "BLOCKED_SOURCE_PROXY=${{ vars.BLOCKED_SOURCE_PROXY }}"
