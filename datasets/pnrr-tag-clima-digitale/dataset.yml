@@ -10,6 +10,7 @@ dataset:
   source_id: "italiadomani"
   tags: [finanza-pubblica, pnrr, clima, digitale, tag]
   category: finanza-pubblica
+  description: "Tag clima e digitale delle submisure PNRR: campi di intervento, coefficienti e importi di contribuzione, 2021-2026."
   years: [2026]
   time_coverage:
     start_year: 2021
@@ -55,12 +56,14 @@ clean:
     - coeff_digitale
     - importo_clima
     - importo_digitale
+    - occorrenza
   sql: "sql/clean.sql"
   validate:
     min_rows: 200
     not_null:
       - codice_univoco_submisura
-    # primary_key: deroga — stessa submisura compare con campi clima/digital diversi (es. multi-coefficiente)
+      - occorrenza
+    primary_key: [descrizione_misura, id_submisura, codice_cid, codice_univoco_submisura, descrizione_submisura, tipo_intervento, investimento_riforma, sovvenzione_prestito, amministrazione_titolare, campo_intervento_clima, coeff_clima, campo_intervento_digitale, coeff_digitale, occorrenza]
 
 mart:
   tables:
@@ -72,7 +75,7 @@ mart:
     table_rules:
       mart_sintesi:
         required_columns: [n_submisure, tot_importo, tot_clima, tot_digitale, pct_clima, pct_digitale]
-        primary_key: []
+        primary_key: [n_submisure]
         min_rows: 1
 
 validation:

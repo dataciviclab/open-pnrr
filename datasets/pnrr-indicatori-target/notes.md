@@ -32,10 +32,10 @@ Per ogni CUP-CLP del PNRR, gli indicatori target associati:
 - Valore realizzato vs programmato
 - Periodo (mese + anno)
 
-## Deroga primary_key
+## Chiave clean
 
-Nessuna chiave naturale unica: un CUP può avere più righe (più indicatori,
-più periodi). `not_null` su `cup` e `codice_indicatore`.
+- Chiave naturale: `[cup, codice_locale_progetto, codice_indicatore, anno, mese, descrizione_tipo_indicatore]`, verificata unica su 357.183 righe (0 duplicati). Un CUP può avere più righe (più indicatori, più periodi).
+- `anno` e `mese` sono nullable (64.764 e 64.763 righe); `not_null` su `cup` e `codice_indicatore`.
 
 ## Riferimenti
 

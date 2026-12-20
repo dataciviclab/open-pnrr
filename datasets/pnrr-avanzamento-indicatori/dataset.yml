@@ -10,6 +10,7 @@ dataset:
   source_id: "italiadomani"
   tags: [finanza-pubblica, pnrr, indicatori, milestones, target]
   category: finanza-pubblica
+  description: "Avanzamento degli indicatori comuni europei del PNRR per misura/submisura e semestre: valori realizzati, stimati e non disponibili, 2021-2026."
   years: [2026]
   time_coverage:
     start_year: 2021
@@ -66,6 +67,7 @@ clean:
     not_null:
       - codice_indicatore
       - missione
+    primary_key: [codice_univoco_submisura, codice_indicatore, anno, semestre]
 
 mart:
   tables:

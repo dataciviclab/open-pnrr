@@ -10,6 +10,7 @@ dataset:
   source_id: "italiadomani"
   tags: [finanza-pubblica, pnrr, pagamenti, rendicontazione]
   category: finanza-pubblica
+  description: "Pagamenti dei progetti PNRR per CUP e submisura: finanziamenti, pagamenti per fonte e tasso di assorbimento, 2021-2026."
   years: [2026]
   time_coverage:
     start_year: 2021
@@ -67,8 +68,7 @@ clean:
     min_rows: 150000
     not_null:
       - cup
-    # primary_key: deroga — più righe per CUP possibili (più submisure/
-    # date di estrazione per lo stesso progetto). CUP non univoco.
+    primary_key: [cup, codice_locale_progetto, codice_univoco_submisura]
 
 mart:
   tables:
@@ -86,7 +86,7 @@ mart:
         min_rows: 100
       mart_sintesi:
         required_columns: [tot_finanziamento, tot_finanziamento_pnrr, tot_pagamenti, tot_pagamenti_pnrr, tasso_assorbimento_pnrr_pct, n_progetti_con_pagamenti]
-        primary_key: []
+        primary_key: [n_progetti_con_pagamenti]
         min_rows: 1
 
 validation:

@@ -34,3 +34,8 @@ Questo dataset può essere usato come **support** dagli altri dataset PNRR:
 ## Riferimenti
 
 - Dataset complementari: `pnrr_progetti`, `pnrr_pagamenti`, `pnrr_gare`
+
+## Chiave clean
+
+- Chiave naturale: `[codice_univoco_submisura]`, verificata unica su 304 righe (0 duplicati, 0 NULL).
+- `mart_sintesi` è una tabella di sintesi a riga singola: la regola PK usa `n_submisure` come chiave tecnica.

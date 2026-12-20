@@ -20,18 +20,11 @@ Il server AEM/Akamai richiede UA browser e, in CI, il fallback proxy.
 - Importi in formato italiano (virgola decimale) → `clean.read.decimal: ","`
 - Date `DD/MM/YYYY` → `TRY_STRPTIME(..., '%d/%m/%Y')` in clean.sql
 
-## Deroga primary_key (clean)
+## Chiave clean
 
-Nessuna chiave naturale unica:
-- 25.250 righe (8,9%) senza CIG (assenza per legge — campi
-  `Codice Motivo Assenza CIG` / `Descrizione Motivo Assenza CIG`)
-- 1.057 coppie `(cig, cup)` duplicate (una stessa coppia con importi diversi,
-  probabile multi-lotto/più righe per gara)
-- La chiave più vicina è `(cig, cup, codice_interno_pda)` ma non garantita unica
-
-Deroga documentata, non è dichiarato `clean.validate.primary_key`.
-`not_null` solo su `cup` (presente al 100%). `importo_complessivo_gara`/`importo_aggiudicazione`
-non sono not_null: 99 righe (0,03%) li hanno NULL (record parziali legittimi del source).
+- Chiave naturale: `[cig, cup, codice_interno_pda]`, verificata unica su 282.655 righe (0 duplicati). Le 1.057 coppie `(cig, cup)` duplicate si distinguono con `codice_interno_pda`.
+- `cig` è nullable: 25.250 righe (8,9%) senza CIG (assenza per legge — campi `Codice Motivo Assenza CIG` / `Descrizione Motivo Assenza CIG`). `not_null` solo su `cup` (presente al 100%).
+- `importo_complessivo_gara`/`importo_aggiudicazione` non sono not_null: 99 righe (0,03%) li hanno NULL (record parziali legittimi del source).
 
 ## Confronto con ANAC (2026-08-05)
 

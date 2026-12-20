@@ -1,0 +1,24 @@
+# Note tecniche — pinqua
+
+## Fonte
+
+Compose mart-only sul PINQuA (PNRR **M5C2I2.3**): unisce support esterni `pnrr_progetti`, `pnrr_gare`, `pnrr_pagamenti`, `pnrr_indicatori_target` (repo `open-pnrr`), `opencup_localizzazione` (repo `opere-pubbliche`) e `anac_aggiudicazioni`/`anac_stati_avanzamento` (repo `appalti-pubblici`).
+`years: [2026]` è l'anno sintetico del run; i dati sono snapshot.
+
+## Grano e chiave
+
+- `mart_pinqua_interventi` — `[cup, id_intervento]` (924 righe): finanziato, aggiudicato, pagato, stato e date per intervento.
+- `mart_pinqua_comuni` — `[codice_comune]` (278 righe): interventi, CUP, quote di finanziamento per comune.
+- `mart_pinqua_regioni` — `[regione]` (20 righe): interventi, comuni, CUP e quote per regione.
+- `mart_pinqua_catena` — riga singola nazionale (909 CUP, 924 interventi): funnel finanziato → appaltato → pagato; chiave tecnica `[cup]` (conteggio CUP distinti).
+- `mart_pinqua_gare` — `[cig]` (5.851 righe): importo PNRR e ANAC, ribasso, offerte, SAL e stato avanzamento.
+- `mart_pinqua_fisico` — `[cup]` (841 righe): avanzamento fisico (alloggi ERP/ERS, studentati, mq di spazi pubblici).
+
+## Qualità e caveat
+
+- **Temporalità**: i support sono `type: external` e leggono l'ultimo artifact pubblicato su GCS, non l'`out/` del run corrente; il compose pubblicato riflette i support del ciclo precedente.
+- **Join sul CUP**, non sul codice misura: la misura è `M5C2I2.3` in `pnrr_progetti` ma `M5C2I2.03.01` in `pnrr_gare` e `pnrr_pagamenti`.
+- **CIG duplicati**: 157 CIG coprono più CUP/interventi con lo stesso importo. `mart_pinqua_catena` separa `aggiudicato_cig` (un importo per CIG) da `aggiudicato_senza_cig`; sommare le righe di `pnrr_gare` gonfia il totale (99,4% invece di 82,4%).
+- **CUP multi-comune**: 10 CUP su 909 insistono su più comuni (fino a 29); nei mart comunale e regionale i costi sono ripartiti in parti uguali.
+- **ANAC vs PNRR**: gli importi ANAC e PNRR sullo stesso CIG non coincidono (quota PNRR vs importo del contratto) e non vanno sommati; il SAL copre 780 CIG su 5.851 (13%).
+- Il compose non ha raw/clean: la readiness è strutturalmente incompleta (i check raw/clean non si applicano).

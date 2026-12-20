@@ -100,7 +100,8 @@ mart:
         required_columns: [regione, interventi, fin_pnrr_quota]
         min_rows: 15
       mart_pinqua_catena:
-        required_columns: [finanziato_pnrr, aggiudicato_cig, aggiudicato_senza_cig, pagato_pnrr, pct_aggiudicato_cig]
+        required_columns: [cup, finanziato_pnrr, aggiudicato_cig, aggiudicato_senza_cig, pagato_pnrr, pct_aggiudicato_cig]
+        primary_key: [cup]
         min_rows: 1
       mart_pinqua_gare:
         primary_key: [cig]

@@ -9,6 +9,7 @@ dataset:
   source_id: "italiadomani"
   tags: [finanza-pubblica, pnrr, progetti]
   category: finanza-pubblica
+  description: "Progetti del PNRR (ReGiS): classificazione, CUP, finanziamenti, tempi e stato di avanzamento, 2021-2026."
   years: [2026]
   time_coverage:
     start_year: 2021
@@ -106,9 +107,7 @@ clean:
     min_rows: 200000
     not_null:
       - cup
-    # primary_key: deroga — un CUP può avere più righe (più procedimenti/
-    # submisure per lo stesso progetto). CUP + codice_locale_progetto come
-    # chiave naturale non garantita unica.
+    primary_key: [cup, codice_locale_progetto, codice_procedura_attivazione]
 
 mart:
   tables:
