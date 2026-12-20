@@ -21,7 +21,7 @@ WITH i AS (
         MAX(CASE WHEN descrizione_indicatore ILIKE '%SPAZI PUBBLICI%' THEN valore_programmato END) AS mq_prog,
         MAX(CASE WHEN descrizione_indicatore ILIKE '%SPAZI PUBBLICI%' THEN valore_realizzato END) AS mq_real,
         MAX(data_estrazione) AS data_estrazione
-    FROM read_parquet({support.indicatori.clean})
+    FROM read_parquet('{support.indicatori.clean}')
     WHERE lower(descrizione_submisura) LIKE '%abitare%'
     GROUP BY 1
 )

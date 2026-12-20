@@ -16,7 +16,7 @@ WITH g AS (
         MAX(importo_aggiudicazione) AS importo_gara_pnrr,
         MAX(importo_complessivo_gara) AS importo_complessivo_gara,
         MIN(data_aggiudicazione_definitiva) AS data_aggiudicazione
-    FROM read_parquet({support.gare.clean})
+    FROM read_parquet('{support.gare.clean}')
     WHERE lower(descrizione_submisura) LIKE '%abitare%'
       AND cig IS NOT NULL
     GROUP BY 1
