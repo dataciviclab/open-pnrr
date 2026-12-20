@@ -17,14 +17,14 @@ Il server AEM/Akamai richiede UA browser e, in CI, il fallback proxy.
 ## Formato
 
 - CSV delim `;`, encoding UTF-8 con BOM (`utf-8-sig`)
-- Importi in formato italiano (virgola decimale) → `clean.read.decimal: ","`
+- Importi in formato italiano (virgola decimale, con separatori delle migliaia) → lettura `all_varchar` + `normalize_italian_number` in `clean.sql`
 - Date `DD/MM/YYYY` → `TRY_STRPTIME(..., '%d/%m/%Y')` in clean.sql
 
 ## Chiave clean
 
-- Chiave naturale: `[cig, cup, codice_interno_pda]`, verificata unica su 282.655 righe (0 duplicati). Le 1.057 coppie `(cig, cup)` duplicate si distinguono con `codice_interno_pda`.
-- `cig` è nullable: 25.250 righe (8,9%) senza CIG (assenza per legge — campi `Codice Motivo Assenza CIG` / `Descrizione Motivo Assenza CIG`). `not_null` solo su `cup` (presente al 100%).
-- `importo_complessivo_gara`/`importo_aggiudicazione` non sono not_null: 99 righe (0,03%) li hanno NULL (record parziali legittimi del source).
+- Chiave naturale: `[cig, cup, codice_interno_pda]` (validata dal run). `cig` è nullable: assenza per legge — campi `Codice Motivo Assenza CIG` / `Descrizione Motivo Assenza CIG`. `not_null` solo su `cup`.
+- `importo_complessivo_gara`/`importo_aggiudicazione` non sono not_null: record parziali legittimi del source.
+- Release dicembre 2026: importi in formato italiano con separatori delle migliaia; lettura `all_varchar` + macro `normalize_italian_number`; la riga finale malformata senza CUP è scartata dal clean.
 
 ## Confronto con ANAC (2026-08-05)
 

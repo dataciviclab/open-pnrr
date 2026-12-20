@@ -25,7 +25,7 @@ raw:
         retries: 2
         user_agent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"
       args:
-        url: "https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata/PNRR_Progetti.csv"
+        url: "https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata_giugno26/PNRR_Progetti.csv"
         filename: "raw_input.csv"
       primary: true
 

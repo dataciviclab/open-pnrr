@@ -18,7 +18,7 @@ Tutti i progetti del Piano Nazionale di Ripresa e Resilienza (PNRR) con dettagli
 ## Fonte
 
 **Italia Domani** — MEF / SoGeI
-URL: https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata/PNRR_Progetti.csv
+URL: https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata_giugno26/PNRR_Progetti.csv
 Dimensione file: ~317 MB
 Encoding: UTF-8 con BOM
 Download: `http_file` (toolkit) con UA browser; in CI fallback proxy

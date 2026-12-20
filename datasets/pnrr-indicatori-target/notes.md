@@ -4,7 +4,7 @@
 
 **Italia Domani** (MEF / SoGeI), fonte dati ReGiS.
 - Landing page: https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data/indicatori-target-dei-progetti-del-pnrr.html
-- URL diretto CSV: https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata/PNRR_Indicatori_Target.csv
+- URL diretto CSV: https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata_giugno26/PNRR_Indicatori_Target.csv
 - Dimensione: ~77-84 MB (versioni v5-v7)
 - Licenza: da verificare (dati pubblici)
 

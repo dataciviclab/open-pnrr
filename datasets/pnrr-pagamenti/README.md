@@ -2,7 +2,7 @@
 
 I pagamenti registrati per i progetti PNRR (fonte ReGiS): per ogni progetto (CUP/CLP) il finanziamento totale e PNRR, i pagamenti effettivi (totale, quota PNRR e riparto per fonte) e la data di estrazione.
 
-**211.901 righe**, **207.986 CUP**, **€151,1 mld finanziamento PNRR**, **€101,9 mld pagati** (67,4% tasso di assorbimento, estrazione 13/06/2026).
+**445.914 righe** (run 2026-12-20; la release del 17/12/2026 ha aggiornato il file sorgente). I totali aggiornati sono in `mart_sintesi`.
 
 ## Dati (23 colonne clean)
 

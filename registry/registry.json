@@ -1025,7 +1025,7 @@
     {
       "slug": "pnrr_quadro_finanziario",
       "name": "Pnrr Quadro Finanziario",
-      "description": "Quadro finanziario di programmazione del PNRR: misure e submisure con importi totali, progetti in essere e nuovi, 2021-2026.",
+      "description": "Quadro finanziario di programmazione del PNRR: misure e submisure con importo totale (la release dicembre 2026 non espone più la ripartizione in essere/nuovi), 2021-2026.",
       "source_id": "italiadomani",
       "tags": [
         "finanza-pubblica",
@@ -1129,16 +1129,6 @@
         },
         {
           "name": "importo_totale",
-          "type": "DOUBLE",
-          "role": "metric"
-        },
-        {
-          "name": "importo_progetti_in_essere",
-          "type": "DOUBLE",
-          "role": "metric"
-        },
-        {
-          "name": "importo_progetti_nuovi",
           "type": "DOUBLE",
           "role": "metric"
         }
