@@ -16,7 +16,7 @@ Compose mart-only sul PINQuA (PNRR **M5C2I2.3**): unisce support esterni `pnrr_p
 
 ## Qualità e caveat
 
-- **Temporalità**: i support sono `type: external` e leggono l'ultimo artifact pubblicato su GCS, non l'`out/` del run corrente; il compose pubblicato riflette i support del ciclo precedente.
+- **Temporalità**: i 4 support PNRR dello stesso repo sono `type: dataset` e leggono l'`out/` del run corrente (il Makefile ordina i dataset prima del compose). I 3 support di altri repo (`opencup_localizzazione`, `anac_aggiudicazioni`, `anac_stati_avanzamento`) restano `type: external` e leggono l'ultimo artifact pubblicato su GCS, allineandosi al ciclo successivo.
 - **Join sul CUP**, non sul codice misura: la misura è `M5C2I2.3` in `pnrr_progetti` ma `M5C2I2.03.01` in `pnrr_gare` e `pnrr_pagamenti`.
 - **CIG duplicati**: 157 CIG coprono più CUP/interventi con lo stesso importo. `mart_pinqua_catena` separa `aggiudicato_cig` (un importo per CIG) da `aggiudicato_senza_cig`; sommare le righe di `pnrr_gare` gonfia il totale (99,4% invece di 82,4%).
 - **CUP multi-comune**: 10 CUP su 909 insistono su più comuni (fino a 29); nei mart comunale e regionale i costi sono ripartiti in parti uguali.

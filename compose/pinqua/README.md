@@ -56,15 +56,17 @@ alloggio ERP e valgono 3.391 unità; **51 hanno raggiunto il 100%** del target e
 **Discrepanza sui mq**: la somma dei programmati per CUP è ~8,0 mln, il target di programma è
 800.000 mq. Il target è un pavimento, non la somma dei progetti: non confrontare i due numeri.
 
-## Nota temporale: il compose legge gli artifact pubblicati
+## Nota temporale: support locali e artifact esterni
 
-I support sono `type: external`: leggono l'ultima pubblicazione su GCS, non `out/` del run
-corrente. Nello stesso batch il compose viene eseguito **prima** dei dataset che riassume
-(`find datasets compose | sort` mette `compose/` davanti) e la sync avviene dopo. Quindi
-**il compose pubblicato riflette i support del ciclo precedente**, e si allinea al ciclo
-successivo. Non è un errore di SQL: è il prezzo di poter girare anche su una PR che tocca
-solo `compose/`. La correzione vera richiede un hook post-sync nel reusable di
-`dataciviclab/.github`; fino ad allora il lag è dichiarato qui.
+I 4 support dello stesso repo (`pnrr_progetti`, `pnrr_gare`, `pnrr_pagamenti`,
+`pnrr_indicatori_target`) sono `type: dataset`: il toolkit li esegue (o riusa se già
+presenti) prima del compose e leggono l'`out/` del run corrente. `make run-all` e
+`make run-batch` ordinano i dataset prima dei compose.
+
+I 3 support di altri repo (`opencup_localizzazione`, `anac_aggiudicazioni`,
+`anac_stati_avanzamento`) restano `type: external`: leggono l'ultima pubblicazione
+su GCS, quindi il compose pubblicato riflette quei support del ciclo precedente e si
+allinea al ciclo successivo.
 
 ## Caveat
 
