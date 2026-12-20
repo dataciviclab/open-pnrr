@@ -27,9 +27,10 @@ jobs:
       detect-paths: "datasets compose"
       run-batch-command: "make run-batch"
       datasets: ${{ inputs.datasets }}
-      # Il server AEM/Akamai blocca i runner: HttpClient ritenta e all'ultimo
-      # tentativo ripiega sul proxy se BLOCKED_SOURCE_PROXY è configurato.
-      extra-env: "BLOCKED_SOURCE_PROXY=${{ vars.BLOCKED_SOURCE_PROXY }}"
+      # Le fonti Italia Domani (AEM/Akamai) rispondono 403 a requests ma
+      # accettano il fallback wget diretto del toolkit. Non passiamo il proxy:
+      # se il proxy è irraggiungibile il fallback requests/curl resta in
+      # timeout per 300s per file (vedi run 50629244362).
     permissions:
       contents: write
       pull-requests: write
