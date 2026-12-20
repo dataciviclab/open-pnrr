@@ -9,12 +9,12 @@
 --     perche' non riconciliabili con ANAC
 WITH p AS (
     SELECT cup, codice_locale_progetto, fin_pnrr
-    FROM read_parquet({support.progetti.clean})
+    FROM read_parquet('{support.progetti.clean}')
     WHERE missione = 'M5' AND componente = 'M5C2' AND id_misura = 'M5C2I2.3'
 ),
 g AS (
     SELECT cig, cup, codice_locale_progetto, importo_aggiudicazione
-    FROM read_parquet({support.gare.clean})
+    FROM read_parquet('{support.gare.clean}')
     WHERE lower(descrizione_submisura) LIKE '%abitare%'
 ),
 g_cig AS (
@@ -31,7 +31,7 @@ g_senza AS (
 ),
 pagato AS (
     SELECT COALESCE(SUM(pa.pagamento_pnrr), 0) AS pagato
-    FROM read_parquet({support.pagamenti.clean}) pa
+    FROM read_parquet('{support.pagamenti.clean}') pa
     JOIN p ON p.cup = pa.cup AND p.codice_locale_progetto = pa.codice_locale_progetto
 )
 SELECT

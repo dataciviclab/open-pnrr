@@ -3,12 +3,12 @@
 -- i comuni, poi riaggregati), cosi' il totale regionale chiude sul totale progetti.
 WITH p AS (
     SELECT cup, codice_locale_progetto, fin_pnrr, fin_totale
-    FROM read_parquet({support.progetti.clean})
+    FROM read_parquet('{support.progetti.clean}')
     WHERE missione = 'M5' AND componente = 'M5C2' AND id_misura = 'M5C2I2.3'
 ),
 loc AS (
     SELECT DISTINCT cup, codice_comune, regione
-    FROM read_parquet({support.localizzazione.clean})
+    FROM read_parquet('{support.localizzazione.path}')
     WHERE codice_comune IS NOT NULL
 ),
 n AS (

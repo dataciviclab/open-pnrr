@@ -21,14 +21,14 @@ WITH p AS (
         data_inizio_prevista,
         data_fine_prevista,
         data_fine_effettiva
-    FROM read_parquet({support.progetti.clean})
+    FROM read_parquet('{support.progetti.clean}')
     WHERE missione = 'M5'
       AND componente = 'M5C2'
       AND id_misura = 'M5C2I2.3'
 ),
 g0 AS (
     SELECT DISTINCT cig, cup, codice_locale_progetto, importo_aggiudicazione
-    FROM read_parquet({support.gare.clean})
+    FROM read_parquet('{support.gare.clean}')
     WHERE cig IS NOT NULL
       AND lower(descrizione_submisura) LIKE '%abitare%'
 ),
@@ -51,7 +51,7 @@ pg AS (
         codice_locale_progetto,
         SUM(pagamento_pnrr) AS pagato_pnrr,
         SUM(pagamento_totale) AS pagato_totale
-    FROM read_parquet({support.pagamenti.clean})
+    FROM read_parquet('{support.pagamenti.clean}')
     GROUP BY 1, 2
 )
 SELECT
