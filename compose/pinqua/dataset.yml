@@ -43,13 +43,15 @@ support:
     type: external
     repo: appalti-pubblici
     slug: anac_aggiudicazioni
-    layer: clean
+    layer: mart
+    table: mart_dettaglio
     years: [2026]
   - name: anac_sal
     type: external
     repo: appalti-pubblici
     slug: anac_stati_avanzamento
-    layer: clean
+    layer: mart
+    table: mart_cig_sal
     years: [2026]
   - name: indicatori
     type: dataset

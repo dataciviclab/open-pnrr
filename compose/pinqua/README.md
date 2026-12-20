@@ -1,7 +1,7 @@
 # PINQuA — finanziato, appaltato, pagato
 
 Compose **mart-only** sul Programma Innovativo Nazionale per la Qualità dell'Abitare
-(PNRR **M5C2I2.3**). Nessun raw, nessun clean: sette support esterni (tre PNRR, geografia OpenCUP, due ANAC, indicatori fisici), sei mart.
+(PNRR **M5C2I2.3**). Nessun raw, nessun clean: quattro support dataset locali PNRR e tre support esterni (geografia OpenCUP, mart ANAC aggiudicazioni e SAL), sei mart.
 
 ## Cosa risponde
 
@@ -13,8 +13,8 @@ seguire ogni intervento lungo tutta la catena:
 | finanziato | `pnrr_progetti` | **2.540,8 mln** | — |
 | appaltato con CIG | `pnrr_gare` (5.851 CIG) | **2.093,2 mln** | **82,4%** |
 | appaltato senza CIG | `pnrr_gare` (141 righe) | 175,2 mln | 6,9% |
-| aggiudicazione ANAC | `anac_aggiudicazioni` (3.842 CIG) | 2.075,5 mln | 81,7% |
-| avanzamento | `anac_stati_avanzamento` (780 CIG) | 111 SAL in ritardo | — |
+| aggiudicazione ANAC | `anac_aggiudicazioni/mart_dettaglio` (3.842 CIG) | 2.075,5 mln | 81,7% |
+| avanzamento | `anac_stati_avanzamento/mart_cig_sal` (780 CIG) | 111 SAL in ritardo | — |
 | pagato | `pnrr_pagamenti` | **1.516,9 mln** | **59,7%** |
 
 **Il 99,4% che si ottiene sommando le righe di `pnrr_gare` è un artefatto**: 157 CIG sono
@@ -63,10 +63,10 @@ I 4 support dello stesso repo (`pnrr_progetti`, `pnrr_gare`, `pnrr_pagamenti`,
 presenti) prima del compose e leggono l'`out/` del run corrente. `make run-all` e
 `make run-batch` ordinano i dataset prima dei compose.
 
-I 3 support di altri repo (`opencup_localizzazione`, `anac_aggiudicazioni`,
-`anac_stati_avanzamento`) restano `type: external`: leggono l'ultima pubblicazione
-su GCS, quindi il compose pubblicato riflette quei support del ciclo precedente e si
-allinea al ciclo successivo.
+I 3 support di altri repo (`opencup_localizzazione`, `anac_aggiudicazioni/mart_dettaglio`,
+`anac_stati_avanzamento/mart_cig_sal`) restano `type: external`: leggono l'ultima
+pubblicazione su GCS, quindi il compose pubblicato riflette quei support del ciclo
+precedente e si allinea al ciclo successivo.
 
 ## Caveat
 
@@ -88,6 +88,8 @@ allinea al ciclo successivo.
 - **Il SAL copre 780 CIG su 5.851 (13%)**: 744 in linea, 36 con almeno un SAL in ritardo (111
   SAL in ritardo in totale). L'assenza di SAL non significa lavori fermi: significa nessun
   avanzamento comunicato ad ANAC.
+- **Importo SAL**: `importo_sal` nella fonte ANAC è cumulativo per serie; `mart_pinqua_gare`
+  usa `SUM(importo_quota)` dal mart di riuso `mart_cig_sal`, non la somma di `importo_sal`.
 - **909 CUP qui, 959 nella relazione della Corte dei Conti** (Delib. 58/2024): il 5% di
   differenza è da indagare; non blocca il compose.
 - **2.540,8 mln PNRR ≠ 2.161,5 mln "ammessi a finanziamento"** del D.M. 383/2021: il primo è

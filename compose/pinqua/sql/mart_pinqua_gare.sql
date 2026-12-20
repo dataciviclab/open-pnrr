@@ -29,7 +29,7 @@ a AS (
         MAX(numero_offerte_ammesse) AS offerte_ammesse,
         MAX(numero_offerte_escluse) AS offerte_escluse,
         MAX(data_aggiudicazione_definitiva) AS data_aggiudicazione_anac
-    FROM read_parquet({support.anac_aggiudicazioni.clean})
+    FROM read_parquet({support.anac_aggiudicazioni.path})
     WHERE cig IS NOT NULL
     GROUP BY 1
 ),
@@ -37,10 +37,13 @@ s AS (
     SELECT
         cig,
         COUNT(*) AS n_sal,
-        SUM(importo_sal) AS importo_sal,
+        -- importo_sal è cumulativo per serie SAL: il totale per CIG usa
+        -- importo_quota (calcolato in anac_stati_avanzamento), non la somma
+        -- degli importi cumulativi.
+        SUM(importo_quota) AS importo_sal,
         COUNT(*) FILTER (WHERE flag_ritardo = 'IN RITARDO') AS sal_in_ritardo,
         MAX(data_emissione_sal) AS ultimo_sal
-    FROM read_parquet({support.anac_sal.clean})
+    FROM read_parquet({support.anac_sal.path})
     WHERE cig IS NOT NULL
     GROUP BY 1
 )
