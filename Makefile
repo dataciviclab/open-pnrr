@@ -16,14 +16,17 @@ run:
 	$(TOOLKIT) run
 
 run-all:
-	@find datasets compose -name dataset.yml | sort > batch.txt; \
+	@(find datasets -name dataset.yml | sort; find compose -name dataset.yml | sort) > batch.txt; \
 	$(TOOLKIT) run --batch "$(BATCH)"
 
 # Batch selettivo: consuma il batch.txt scritto dal workflow (solo dataset cambiati
 # nella PR). Non rigenera il file, altrimenti annullerebbe la selezione.
+# Riordina solo l'esecuzione: i compose (che possono usare support type: dataset)
+# girano dopo i dataset.
 run-batch:
 	@if [ ! -s "$(BATCH)" ]; then echo "batch vuoto — niente da eseguire"; exit 0; fi; \
-	$(TOOLKIT) run --batch "$(BATCH)"
+	awk '/^compose\//{c=c $$0 "\n"; next} {print} END{printf "%s", c}' "$(BATCH)" > .batch.run.txt; \
+	$(TOOLKIT) run --batch .batch.run.txt; status=$$?; rm -f .batch.run.txt; exit $$status
 
 clean:
 	rm -rf out/data/_runs out/data/probe out/data/raw out/data/clean out/data/mart out/data/cross .tmp/

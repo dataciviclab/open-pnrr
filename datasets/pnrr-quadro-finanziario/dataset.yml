@@ -10,6 +10,7 @@ dataset:
   source_id: "italiadomani"
   tags: [finanza-pubblica, pnrr, programmazione, misure]
   category: finanza-pubblica
+  description: "Quadro finanziario di programmazione del PNRR: misure e submisure con importi totali, progetti in essere e nuovi, 2021-2026."
   years: [2026]
   time_coverage:
     start_year: 2021
@@ -81,7 +82,7 @@ mart:
         min_rows: 5
       mart_sintesi:
         required_columns: [n_submisure, importo_totale, importo_progetti_in_essere, importo_progetti_nuovi, pct_in_essere]
-        primary_key: []
+        primary_key: [n_submisure]
         min_rows: 1
 
 validation:

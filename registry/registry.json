@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-pnrr",
   "source_repo": "dataciviclab/open-pnrr",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-20",
   "gcs": {
     "clean": "year",
     "prefix": "open-pnrr/"
@@ -130,6 +130,7 @@
     {
       "slug": "pnrr_avanzamento_indicatori",
       "name": "Pnrr Avanzamento Indicatori",
+      "description": "Avanzamento degli indicatori comuni europei del PNRR per misura/submisura e semestre: valori realizzati, stimati e non disponibili, 2021-2026.",
       "source_id": "italiadomani",
       "tags": [
         "finanza-pubblica",
@@ -277,6 +278,7 @@
     {
       "slug": "pnrr_gare",
       "name": "Pnrr Gare",
+      "description": "Gare del PNRR (ReGiS): procedure di aggiudicazione, CIG/CUP, importi e date, 2016-2026.",
       "source_id": "italiadomani",
       "tags": [
         "finanza-pubblica",
@@ -411,6 +413,7 @@
     {
       "slug": "pnrr_indicatori_target",
       "name": "Pnrr Indicatori Target",
+      "description": "Indicatori target dei progetti PNRR per CUP e codice locale progetto: valori realizzati e programmati per periodo, 2021-2026.",
       "source_id": "italiadomani",
       "tags": [
         "finanza-pubblica",
@@ -522,6 +525,7 @@
     {
       "slug": "pnrr_pagamenti",
       "name": "Pnrr Pagamenti",
+      "description": "Pagamenti dei progetti PNRR per CUP e submisura: finanziamenti, pagamenti per fonte e tasso di assorbimento, 2021-2026.",
       "source_id": "italiadomani",
       "tags": [
         "finanza-pubblica",
@@ -669,6 +673,7 @@
     {
       "slug": "pnrr_progetti",
       "name": "Pnrr Progetti",
+      "description": "Progetti del PNRR (ReGiS): classificazione, CUP, finanziamenti, tempi e stato di avanzamento, 2021-2026.",
       "source_id": "italiadomani",
       "tags": [
         "finanza-pubblica",
@@ -1020,6 +1025,7 @@
     {
       "slug": "pnrr_quadro_finanziario",
       "name": "Pnrr Quadro Finanziario",
+      "description": "Quadro finanziario di programmazione del PNRR: misure e submisure con importi totali, progetti in essere e nuovi, 2021-2026.",
       "source_id": "italiadomani",
       "tags": [
         "finanza-pubblica",
@@ -1150,6 +1156,7 @@
     {
       "slug": "pnrr_tag_clima_digitale",
       "name": "Pnrr Tag Clima Digitale",
+      "description": "Tag clima e digitale delle submisure PNRR: campi di intervento, coefficienti e importi di contribuzione, 2021-2026.",
       "source_id": "italiadomani",
       "tags": [
         "finanza-pubblica",
@@ -1266,7 +1273,10 @@
       "dataset": "pinqua",
       "table": "mart_pinqua_catena",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "cup"
+      ]
     },
     {
       "slug": "pinqua__mart_pinqua_comuni",
@@ -1384,7 +1394,10 @@
       "dataset": "pnrr_pagamenti",
       "table": "mart_sintesi",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "n_progetti_con_pagamenti"
+      ]
     },
     {
       "slug": "pnrr_pagamenti__mart_submisura",
@@ -1435,14 +1448,20 @@
       "dataset": "pnrr_quadro_finanziario",
       "table": "mart_sintesi",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "n_submisure"
+      ]
     },
     {
       "slug": "pnrr_tag_clima_digitale__mart_sintesi",
       "dataset": "pnrr_tag_clima_digitale",
       "table": "mart_sintesi",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "n_submisure"
+      ]
     }
   ],
   "checks": [],

@@ -35,3 +35,10 @@ Questo dataset è utile per:
 ## Riferimenti
 
 - Dataset complementari: `pnrr_progetti`, `pnrr_quadro_finanziario`
+
+## Chiave e occorrenza
+
+- 375 righe clean. La stessa combinazione di dimensioni (misura/submisura, tipo intervento, campi e coefficienti clima/digitale) compare in 7 gruppi ripetuti (17 righe coinvolte, fino a 5 righe per gruppo) con `importo_campo_intervento`/`importo_clima`/`importo_digitale` diversi.
+- `occorrenza` = `ROW_NUMBER()` su quelle dimensioni: identificativo tecnico di riga, non un ranking. PK = dimensioni + `occorrenza`; tutte le righe sono preservate.
+- Dimensioni nullable nella chiave: `campo_intervento_clima` (66 NULL), `campo_intervento_digitale` (282 NULL).
+- `mart_sintesi` è una tabella di sintesi a riga singola: la regola PK usa `n_submisure` come chiave tecnica.

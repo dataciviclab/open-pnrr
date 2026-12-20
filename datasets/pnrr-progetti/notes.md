@@ -109,6 +109,10 @@ Il server AEM/Akamai richiede UA browser e, in CI, il fallback proxy.
 - `cup` → join con `opencoesione_progetti`, `anac_bandi_gara` (CUP/CIG indiretto), BdAP MOP
 - `cf_soggetto_attuatore` → join con `bdap_anagrafe_enti`
 
+## Chiave clean
+
+- Chiave naturale: `[cup, codice_locale_progetto, codice_procedura_attivazione]`, verificata unica su 291.398 righe (0 duplicati). I CUP unici sono 285.994: un CUP può avere più righe (più procedimenti/submisure).
+
 ## Cross-dataset
 
 | Dataset | Chiave | Domanda |

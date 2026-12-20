@@ -9,6 +9,7 @@ dataset:
   source_id: "italiadomani"
   tags: [finanza-pubblica, pnrr, appalti, gare]
   category: finanza-pubblica
+  description: "Gare del PNRR (ReGiS): procedure di aggiudicazione, CIG/CUP, importi e date, 2016-2026."
   years: [2026]
   time_coverage:
     start_year: 2016
@@ -65,8 +66,9 @@ clean:
       - cup
     # importo_complessivo_gara non è not_null: 99 righe (0,03%) su 282.655
     # hanno importi e oggetto NULL (record parziali del source, legittimi).
-    # primary_key: deroga — 1.057 coppie (cig,cup) duplicate e 25.250 CIG assenti
-    # (vedi notes.md). CIG è opzionale per legge (motivi assenza CIG).
+    # Chiave [cig, cup, codice_interno_pda] verificata unica (282.655 righe).
+    # cig è nullable: 25.250 righe senza CIG (assenza per legge, motivo CIG).
+    primary_key: [cig, cup, codice_interno_pda]
 
 mart:
   tables:

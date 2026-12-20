@@ -10,6 +10,7 @@ dataset:
   source_id: "italiadomani"
   tags: [finanza-pubblica, pnrr, indicatori, target]
   category: finanza-pubblica
+  description: "Indicatori target dei progetti PNRR per CUP e codice locale progetto: valori realizzati e programmati per periodo, 2021-2026."
   years: [2026]
   time_coverage:
     start_year: 2021
@@ -59,7 +60,7 @@ clean:
     not_null:
       - cup
       - codice_indicatore
-    # primary_key: deroga — un CUP può avere più righe (più indicatori, più periodi)
+    primary_key: [cup, codice_locale_progetto, codice_indicatore, anno, mese, descrizione_tipo_indicatore]
 
 mart:
   tables:

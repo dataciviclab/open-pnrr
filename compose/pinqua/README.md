@@ -1,7 +1,7 @@
 # PINQuA — finanziato, appaltato, pagato
 
 Compose **mart-only** sul Programma Innovativo Nazionale per la Qualità dell'Abitare
-(PNRR **M5C2I2.3**). Nessun raw, nessun clean: sette support esterni (tre PNRR, geografia OpenCUP, due ANAC, indicatori fisici), sei mart.
+(PNRR **M5C2I2.3**). Nessun raw, nessun clean: quattro support dataset locali PNRR e tre support esterni (geografia OpenCUP, mart ANAC aggiudicazioni e SAL), sei mart.
 
 ## Cosa risponde
 
@@ -13,8 +13,8 @@ seguire ogni intervento lungo tutta la catena:
 | finanziato | `pnrr_progetti` | **2.540,8 mln** | — |
 | appaltato con CIG | `pnrr_gare` (5.851 CIG) | **2.093,2 mln** | **82,4%** |
 | appaltato senza CIG | `pnrr_gare` (141 righe) | 175,2 mln | 6,9% |
-| aggiudicazione ANAC | `anac_aggiudicazioni` (3.842 CIG) | 2.075,5 mln | 81,7% |
-| avanzamento | `anac_stati_avanzamento` (780 CIG) | 111 SAL in ritardo | — |
+| aggiudicazione ANAC | `anac_aggiudicazioni/mart_dettaglio` (3.842 CIG) | 2.075,5 mln | 81,7% |
+| avanzamento | `anac_stati_avanzamento/mart_cig_sal` (805 CIG) | 113 SAL in ritardo | — |
 | pagato | `pnrr_pagamenti` | **1.516,9 mln** | **59,7%** |
 
 **Il 99,4% che si ottiene sommando le righe di `pnrr_gare` è un artefatto**: 157 CIG sono
@@ -56,15 +56,17 @@ alloggio ERP e valgono 3.391 unità; **51 hanno raggiunto il 100%** del target e
 **Discrepanza sui mq**: la somma dei programmati per CUP è ~8,0 mln, il target di programma è
 800.000 mq. Il target è un pavimento, non la somma dei progetti: non confrontare i due numeri.
 
-## Nota temporale: il compose legge gli artifact pubblicati
+## Nota temporale: support locali e artifact esterni
 
-I support sono `type: external`: leggono l'ultima pubblicazione su GCS, non `out/` del run
-corrente. Nello stesso batch il compose viene eseguito **prima** dei dataset che riassume
-(`find datasets compose | sort` mette `compose/` davanti) e la sync avviene dopo. Quindi
-**il compose pubblicato riflette i support del ciclo precedente**, e si allinea al ciclo
-successivo. Non è un errore di SQL: è il prezzo di poter girare anche su una PR che tocca
-solo `compose/`. La correzione vera richiede un hook post-sync nel reusable di
-`dataciviclab/.github`; fino ad allora il lag è dichiarato qui.
+I 4 support dello stesso repo (`pnrr_progetti`, `pnrr_gare`, `pnrr_pagamenti`,
+`pnrr_indicatori_target`) sono `type: dataset`: il toolkit li esegue (o riusa se già
+presenti) prima del compose e leggono l'`out/` del run corrente. `make run-all` e
+`make run-batch` ordinano i dataset prima dei compose.
+
+I 3 support di altri repo (`opencup_localizzazione`, `anac_aggiudicazioni/mart_dettaglio`,
+`anac_stati_avanzamento/mart_cig_sal`) restano `type: external`: leggono l'ultima
+pubblicazione su GCS, quindi il compose pubblicato riflette quei support del ciclo
+precedente e si allinea al ciclo successivo.
 
 ## Caveat
 
@@ -83,9 +85,13 @@ solo `compose/`. La correzione vera richiede un hook post-sync nel reusable di
   sommarli e non sceglierne uno in silenzio.
 - **ANAC copre il valore, non il numero**: 2.009 CIG su 5.851 non hanno un'aggiudicazione ANAC,
   ma valgono 17,7 mln (0,8%): sono micro-affidamenti. Il 34% dei CIG mancanti è il 2% del valore.
-- **Il SAL copre 780 CIG su 5.851 (13%)**: 744 in linea, 36 con almeno un SAL in ritardo (111
+- **Il SAL copre 805 CIG su 5.851 (13,8%)**: 767 in linea, 38 con almeno un SAL in ritardo (113
   SAL in ritardo in totale). L'assenza di SAL non significa lavori fermi: significa nessun
   avanzamento comunicato ad ANAC.
+- **Importo SAL**: `importo_sal` nella fonte ANAC è cumulativo per serie; `mart_pinqua_gare`
+  usa `SUM(importo_quota)` dal mart di riuso `mart_cig_sal`, non la somma di `importo_sal`.
+  Sui CIG PINQuA (dati GCS correnti): `SUM(importo_quota)` = **763.203.151 €** (~763,2 mln)
+  contro `SUM(importo_sal)` = **3.140.662.469 €** (~3,14 mld).
 - **909 CUP qui, 959 nella relazione della Corte dei Conti** (Delib. 58/2024): il 5% di
   differenza è da indagare; non blocca il compose.
 - **2.540,8 mln PNRR ≠ 2.161,5 mln "ammessi a finanziamento"** del D.M. 383/2021: il primo è

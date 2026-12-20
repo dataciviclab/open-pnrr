@@ -23,10 +23,11 @@ Il server AEM/Akamai richiede UA browser e, in CI, il fallback proxy.
 - Date `DD/MM/YYYY` → `TRY_STRPTIME(..., '%d/%m/%Y')` in clean.sql
 - 2 CUP anomali con valore "N/A" → normalizzati a NULL in clean
 
-## Deroga primary_key (clean)
+## Chiave clean
 
-Nessuna chiave naturale unica: un CUP può avere più righe (più submisure o
-estrazioni per lo stesso progetto). `not_null` solo su `cup`.
+- Chiave naturale: `[cup, codice_locale_progetto, codice_univoco_submisura]`, verificata unica su 211.901 righe (0 duplicati). Un CUP può avere più righe (più submisure/progetti).
+- `data_estrazione` è NULL in tutte le righe correnti; `not_null` solo su `cup`.
+- `mart_sintesi` è una tabella di sintesi a riga singola: la regola PK usa `n_progetti_con_pagamenti` come chiave tecnica.
 
 ## Volumi (dati estratti 2026-08-05)
 

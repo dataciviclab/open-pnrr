@@ -34,3 +34,7 @@ Monitora gli indicatori comuni europei del PNRR:
 ## Riferimenti
 
 - Dataset complementari: `pnrr_indicatori_target`, `pnrr_progetti`
+
+## Chiave clean
+
+- Chiave naturale: `[codice_univoco_submisura, codice_indicatore, anno, semestre]`, verificata unica su 6.030 righe (0 duplicati, 0 NULL sulla chiave).
