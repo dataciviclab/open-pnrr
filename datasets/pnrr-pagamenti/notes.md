@@ -25,17 +25,13 @@ Il server AEM/Akamai richiede UA browser e, in CI, il fallback proxy.
 
 ## Chiave clean
 
-- Chiave naturale: `[cup, codice_locale_progetto, codice_univoco_submisura]`, verificata unica su 211.901 righe (0 duplicati). Un CUP può avere più righe (più submisure/progetti).
-- `data_estrazione` è NULL in tutte le righe correnti; `not_null` solo su `cup`.
+- Chiave naturale: `[cup, codice_locale_progetto, codice_univoco_submisura]`, verificata unica su 445.914 righe nel run 2026-12-20 (0 duplicati). Un CUP può avere più righe (più submisure/progetti).
+- `not_null` solo su `cup`.
 - `mart_sintesi` è una tabella di sintesi a riga singola: la regola PK usa `n_progetti_con_pagamenti` come chiave tecnica.
 
-## Volumi (dati estratti 2026-08-05)
+## Volumi (run 2026-12-20)
 
-| Metrica | Valore |
-|---|---|
-| Righe | 211.901 |
-| Pagamenti PNRR totali | €101,9 mld |
-| Data estrazione | 13/06/2026 |
+La release del 17/12/2026 ha aggiornato il file sorgente: il clean passa da 211.901 a **445.914 righe**. I totali finanziari e il tasso di assorbimento aggiornati sono in `mart_sintesi`.
 
 ## Relazioni con il filone PNRR
 

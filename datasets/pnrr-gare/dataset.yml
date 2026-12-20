@@ -36,7 +36,13 @@ clean:
     delim: ";"
     encoding: "utf-8"
     header: true
-    decimal: ","
+    # Release dicembre 2026: importi italiani con separatori delle migliaia
+    # (es. 1.234,56) e una riga finale malformata. Leggiamo tutto VARCHAR e
+    # normalizziamo con le macro del toolkit nel clean.sql.
+    all_varchar: true
+    null_padding: true
+    strict_mode: true
+    parallel: false
     sample_size: -1
   required_columns:
     - codice_univoco_submisura
@@ -64,10 +70,9 @@ clean:
     min_rows: 200000
     not_null:
       - cup
-    # importo_complessivo_gara non è not_null: 99 righe (0,03%) su 282.655
-    # hanno importi e oggetto NULL (record parziali del source, legittimi).
-    # Chiave [cig, cup, codice_interno_pda] verificata unica (282.655 righe).
-    # cig è nullable: 25.250 righe senza CIG (assenza per legge, motivo CIG).
+    # importo_complessivo_gara non è not_null: record parziali legittimi del source.
+    # Chiave [cig, cup, codice_interno_pda] validata dal run; cig è nullable
+    # (assenza per legge, motivo CIG).
     primary_key: [cig, cup, codice_interno_pda]
 
 mart:

@@ -2,7 +2,7 @@
 
 Le gare d'appalto dei progetti PNRR pubblicate da Italia Domani (fonte ReGiS): per ogni gara il collegamento **CUP → CIG**, gli importi complessivo e di aggiudicazione, la procedura, la modalità di realizzazione e l'oggetto del contratto.
 
-**282.655 righe**, **244.510 CIG unici**, **63.499 CUP unici**, **€384,0 mld importo complessivo**, **€232,6 mld aggiudicati**. ~25.250 gare senza CIG (motivazione per legge).
+Fonte aggiornata dalla release di dicembre 2026 (Last-Modified 17/12/2026): il clean legge con `all_varchar` e normalizza con le macro del toolkit (`normalize_string`, `normalize_italian_number`); la riga finale malformata senza CUP viene scartata. I conteggi e i totali correnti sono quelli dell'ultimo run.
 
 ## Dati (19 colonne clean)
 

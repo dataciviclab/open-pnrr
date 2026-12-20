@@ -4,7 +4,7 @@
 
 **Italia Domani** (MEF / SoGeI)
 - Landing page: https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data/Progetti_del_PNRR.html
-- URL diretto CSV: https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata/PNRR_Progetti.csv
+- URL diretto CSV: https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata_giugno26/PNRR_Progetti.csv
 - Licenza: da verificare (dati pubblici)
 
 ## Download

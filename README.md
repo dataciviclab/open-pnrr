@@ -9,21 +9,21 @@ open-pnrr raccoglie i dati aperti pubblicati da [Italia Domani](https://www.ital
 | Dataset | Righe | Cosa risponde |
 |---|---|---|
 | `pnrr_progetti` | 291.398 | Quali progetti finanzia il PNRR, con chi, quanto, in che stato |
-| `pnrr_gare` | 282.655 | Quali gare nascono dai progetti, a chi vanno, a quanto |
-| `pnrr_pagamenti` | 211.901 | Quanto è stato pagato realmente (67% di assorbimento) |
+| `pnrr_gare` | aggiornata dic 2026 | Quali gare nascono dai progetti, a chi vanno, a quanto |
+| `pnrr_pagamenti` | 445.914 | Quanto è stato pagato realmente |
 | `pnrr_indicatori_target` | 357.183 | Quali target si misurano, e quanti sono stati raggiunti |
 | `pnrr_avanzamento_indicatori` | 6.030 | Gli indicatori comuni europei, per missione |
-| `pnrr_quadro_finanziario` | 304 | L'anagrafica di ogni misura/submisura con importi |
+| `pnrr_quadro_finanziario` | 302 | L'anagrafica di ogni misura/submisura con importo totale |
 | `pnrr_tag_clima_digitale` | 375 | Quanto del PNRR è clima (37%) e quanto digitale (26%) |
 
-**Totale: ~1,25 milioni di righe, 7 dataset, €194,4 mld tracciati.**
+**Totale: 7 dataset, €194,4 mld tracciati.**
 
 ## Esempi di domande
 
 - **Il tuo comune ha progetti PNRR?** Quanti, di che tipo, in che stato?
 - **Quali ministeri gestiscono più fondi PNRR?** (RFI: €22 mld, MIMIT: €21 mld)
-- **Quanto del PNRR è già stato pagato?** 67,4% — €101,9 mld su €151,1 mld
-- **Le gare PNRR vanno tutte all'aggiudicazione?** 157.699 su 282.655 (56%)
+- **Quanto del PNRR è già stato pagato?** Il tasso di assorbimento aggiornato è in `pnrr_pagamenti.mart_sintesi`
+- **Le gare PNRR vanno tutte all'aggiudicazione?** Vedi `pnrr_gare.mart_procedura`
 - **Quanto è "verde" il PNRR?** €72 mld di contribuzione al clima
 - **Quali indicatori europei sono in ritardo?** M3 (infrastrutture): 4,6% con valore
 
