@@ -5,7 +5,7 @@
 **Italia Domani** (MEF / SoGeI)
 - Landing page: https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data/quadro-finanziario-pnrr.html
 - URL diretto CSV: https://www.italiadomani.gov.it/content/dam/sogei-ng/opendata/OpenData_PNRR_QuadroFinProgrammazione.csv
-- Dimensione: ~114 KB (aggiornato con nuove versioni v08-v12)
+- Dimensione: ~114 KB (aggiornato con nuove versioni fino alla v13)
 - Licenza: da verificare (dati pubblici)
 
 ## Download (AEM/Akamai)
@@ -15,7 +15,7 @@
 ## Formato
 
 - CSV delim `;`, encoding UTF-8
-- Importi in formato italiano (virgola decimale) → `clean.read.decimal: ","`
+- Importi in formato italiano (virgola decimale, con spazi finali) → lettura `all_varchar` + `normalize_italian_number` in `clean.sql`
 
 ## Contenuto
 

@@ -17,7 +17,7 @@ Il server AEM/Akamai richiede UA browser e, in CI, il fallback proxy.
 ## Formato
 
 - CSV delim `;`, encoding UTF-8 con BOM (`utf-8-sig`)
-- Importi in formato italiano (virgola decimale) → `clean.read.decimal: ","`
+- Importi in formato italiano (virgola decimale, con separatori delle migliaia) → lettura `all_varchar` + `normalize_italian_number` in `clean.sql`
 - Date `DD/MM/YYYY` → `TRY_STRPTIME(..., '%d/%m/%Y')` in clean.sql
 
 ## Chiave clean
