@@ -38,3 +38,11 @@ Home = "https://github.com/dataciviclab/open-pnrr"
 
 [tool.toolkit.extends]
 source_id = "open-pnrr"
+
+# Marker usati dai test del repo (registrati per evitare PytestUnknownMarkWarning).
+[tool.pytest.ini_options]
+markers = [
+    "smoke: contratto mart su parquet locali (skip se assenti)",
+    "contract: contratto dei mart e del clean su fixture",
+    "regression: regressione su logica dei mart e del clean",
+]

@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-pnrr",
   "source_repo": "dataciviclab/open-pnrr",
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-21",
   "gcs": {
     "clean": "year",
     "prefix": "open-pnrr/"
@@ -122,7 +122,7 @@
         "pinqua__mart_pinqua_fisico"
       ],
       "last_run": {
-        "at": "2026-12-20T13:39:40.722349+00:00",
+        "at": "2026-12-21T16:03:05.929065+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -270,7 +270,7 @@
         "pnrr_avanzamento_indicatori__mart_per_submisura"
       ],
       "last_run": {
-        "at": "2026-12-20T13:38:27.747286+00:00",
+        "at": "2026-12-21T13:57:09.146841+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -329,6 +329,11 @@
           "semantic_type": "cig_code"
         },
         {
+          "name": "cig_stato",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "cig_accordo_quadro",
           "type": "VARCHAR",
           "role": "dimension",
@@ -360,6 +365,16 @@
           "role": "dimension"
         },
         {
+          "name": "importo_complessivo_gara",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "importo_aggiudicazione",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
           "name": "data_pubblicazione_cig",
           "type": "TIMESTAMP",
           "role": "metric"
@@ -373,16 +388,6 @@
           "name": "descrizione_motivo_assenza_cig",
           "type": "VARCHAR",
           "role": "dimension"
-        },
-        {
-          "name": "importo_complessivo_gara",
-          "type": "DOUBLE",
-          "role": "metric"
-        },
-        {
-          "name": "importo_aggiudicazione",
-          "type": "DOUBLE",
-          "role": "metric"
         },
         {
           "name": "data_aggiudicazione_definitiva",
@@ -402,10 +407,13 @@
       ],
       "mart_refs": [
         "pnrr_gare__mart_submisura",
-        "pnrr_gare__mart_procedura"
+        "pnrr_gare__mart_procedura",
+        "pnrr_gare__mart_serie_anno",
+        "pnrr_gare__mart_sintesi",
+        "pnrr_gare__mart_assenza_cig"
       ],
       "last_run": {
-        "at": "2026-12-20T13:38:31.233157+00:00",
+        "at": "2026-12-21T16:00:04.066550+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -514,10 +522,11 @@
       ],
       "mart_refs": [
         "pnrr_indicatori_target__mart_avanzamento",
-        "pnrr_indicatori_target__mart_per_submisura"
+        "pnrr_indicatori_target__mart_per_submisura",
+        "pnrr_indicatori_target__mart_per_indicatore"
       ],
       "last_run": {
-        "at": "2026-12-20T13:38:42.067958+00:00",
+        "at": "2026-12-21T16:00:05.745750+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -662,10 +671,11 @@
       ],
       "mart_refs": [
         "pnrr_pagamenti__mart_submisura",
-        "pnrr_pagamenti__mart_sintesi"
+        "pnrr_pagamenti__mart_sintesi",
+        "pnrr_pagamenti__mart_composizione_fonte"
       ],
       "last_run": {
-        "at": "2026-12-20T13:38:53.147820+00:00",
+        "at": "2026-12-21T13:45:51.110074+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1014,10 +1024,12 @@
       ],
       "mart_refs": [
         "pnrr_progetti__mart_missione",
-        "pnrr_progetti__mart_stato_avanzamento"
+        "pnrr_progetti__mart_stato_avanzamento",
+        "pnrr_progetti__mart_composizione_fase_iter",
+        "pnrr_progetti__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-20T13:39:09.699376+00:00",
+        "at": "2026-12-21T16:00:07.159554+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1138,7 +1150,7 @@
         "pnrr_quadro_finanziario__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-20T13:39:36.231641+00:00",
+        "at": "2026-12-21T13:57:11.820982+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1256,7 +1268,7 @@
         "pnrr_tag_clima_digitale__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-20T13:39:38.792212+00:00",
+        "at": "2026-12-21T13:57:12.993011+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1268,10 +1280,7 @@
       "dataset": "pinqua",
       "table": "mart_pinqua_catena",
       "layout": "year",
-      "year": 2026,
-      "primary_key": [
-        "cup"
-      ]
+      "year": 2026
     },
     {
       "slug": "pinqua__mart_pinqua_comuni",
@@ -1345,6 +1354,17 @@
       ]
     },
     {
+      "slug": "pnrr_gare__mart_assenza_cig",
+      "dataset": "pnrr_gare",
+      "table": "mart_assenza_cig",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "cig_stato",
+        "codice_motivo_assenza_cig"
+      ]
+    },
+    {
       "slug": "pnrr_gare__mart_procedura",
       "dataset": "pnrr_gare",
       "table": "mart_procedura",
@@ -1353,6 +1373,23 @@
       "primary_key": [
         "descrizione_procedura_aggiudicazione"
       ]
+    },
+    {
+      "slug": "pnrr_gare__mart_serie_anno",
+      "dataset": "pnrr_gare",
+      "table": "mart_serie_anno",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno"
+      ]
+    },
+    {
+      "slug": "pnrr_gare__mart_sintesi",
+      "dataset": "pnrr_gare",
+      "table": "mart_sintesi",
+      "layout": "year",
+      "year": 2026
     },
     {
       "slug": "pnrr_gare__mart_submisura",
@@ -1375,6 +1412,17 @@
       ]
     },
     {
+      "slug": "pnrr_indicatori_target__mart_per_indicatore",
+      "dataset": "pnrr_indicatori_target",
+      "table": "mart_per_indicatore",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "codice_univoco_submisura",
+        "codice_indicatore"
+      ]
+    },
+    {
       "slug": "pnrr_indicatori_target__mart_per_submisura",
       "dataset": "pnrr_indicatori_target",
       "table": "mart_per_submisura",
@@ -1385,14 +1433,21 @@
       ]
     },
     {
+      "slug": "pnrr_pagamenti__mart_composizione_fonte",
+      "dataset": "pnrr_pagamenti",
+      "table": "mart_composizione_fonte",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "fonte"
+      ]
+    },
+    {
       "slug": "pnrr_pagamenti__mart_sintesi",
       "dataset": "pnrr_pagamenti",
       "table": "mart_sintesi",
       "layout": "year",
-      "year": 2026,
-      "primary_key": [
-        "n_progetti_con_pagamenti"
-      ]
+      "year": 2026
     },
     {
       "slug": "pnrr_pagamenti__mart_submisura",
@@ -1403,6 +1458,16 @@
       "primary_key": [
         "codice_univoco_submisura",
         "descrizione_submisura"
+      ]
+    },
+    {
+      "slug": "pnrr_progetti__mart_composizione_fase_iter",
+      "dataset": "pnrr_progetti",
+      "table": "mart_composizione_fase_iter",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "fase_iter"
       ]
     },
     {
@@ -1417,6 +1482,13 @@
         "componente",
         "descrizione_componente"
       ]
+    },
+    {
+      "slug": "pnrr_progetti__mart_sintesi",
+      "dataset": "pnrr_progetti",
+      "table": "mart_sintesi",
+      "layout": "year",
+      "year": 2026
     },
     {
       "slug": "pnrr_progetti__mart_stato_avanzamento",
@@ -1443,22 +1515,59 @@
       "dataset": "pnrr_quadro_finanziario",
       "table": "mart_sintesi",
       "layout": "year",
-      "year": 2026,
-      "primary_key": [
-        "n_submisure"
-      ]
+      "year": 2026
     },
     {
       "slug": "pnrr_tag_clima_digitale__mart_sintesi",
       "dataset": "pnrr_tag_clima_digitale",
       "table": "mart_sintesi",
       "layout": "year",
-      "year": 2026,
-      "primary_key": [
-        "n_submisure"
-      ]
+      "year": 2026
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "id": "pinqua",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_pinqua_catena",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "pnrr_gare",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_sintesi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "pnrr_pagamenti",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_sintesi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "pnrr_progetti",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_sintesi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "pnrr_quadro_finanziario",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_sintesi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "pnrr_tag_clima_digitale",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_sintesi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    }
+  ],
   "codelists": []
 }
