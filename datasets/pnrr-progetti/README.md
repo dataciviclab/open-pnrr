@@ -2,7 +2,7 @@
 
 Tutti i progetti del Piano Nazionale di Ripresa e Resilienza (PNRR) con dettaglio CUP, missione, componente, misura, finanziamenti per 14 fonti, soggetto attuatore e stato avanzamento.
 
-**291.398 righe**, **285.994 progetti** (CUP unici), **21.061 soggetti attuatori**, **€171,3 mld PNRR**, **€234,2 mld complessivi**.
+**291.398 progetti** (righe CUP + codice locale progetto), **285.994 CUP unici**, **21.061 soggetti attuatori**, **€171,3 mld PNRR**, **€234,2 mld complessivi**.
 
 ## Dati
 

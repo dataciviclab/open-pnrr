@@ -59,7 +59,9 @@ SELECT
     TRY_CAST("Data Ultima Validazione" AS DATE) AS data_ultima_validazione,
     CAST("Esito Ultima Validazione" AS VARCHAR) AS esito_validazione,
     TRY_CAST("Codice Fase Iter di Progetto" AS VARCHAR) AS codice_fase_iter,
-    CAST("Descrizione Fase Iter di Progetto" AS VARCHAR) AS descrizione_fase_iter,
+    -- La fonte usa doppi spazi in alcune etichette ('ESECUZIONE  INVESTIMENTI'):
+    -- collassati a uno spazio singolo, senza toccare il testo.
+    REGEXP_REPLACE(normalize_string("Descrizione Fase Iter di Progetto"), ' +', ' ', 'g') AS descrizione_fase_iter,
     CAST("Stato Fase Iter di Progetto" AS VARCHAR) AS stato_fase_iter,
     CAST("Stato Avanzamento Progetto" AS VARCHAR) AS stato_avanzamento
 FROM raw_input

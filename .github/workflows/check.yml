@@ -35,3 +35,16 @@ jobs:
     with:
       configs: ${{ needs.detect.outputs.dirs }}
       years: "from-config"
+
+  # Test del repo: gira sempre (non dipende da detect), così anche le PR
+  # dashboard/docs hanno un segnale CI reale. I test clean caricano le macro
+  # standard dal pacchetto toolkit (extra pipeline).
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dataciviclab/.github/actions/python-setup@main
+        with:
+          install-extras: "dev,pipeline"
+      - name: pytest
+        run: pytest tests/ dashboard/tests -q

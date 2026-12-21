@@ -9,6 +9,13 @@ import pytest
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 OUT = os.path.join(ROOT, "out", "data")
 
+# I parquet non sono in git: in CI (senza run della pipeline) gli smoke si
+# saltano; in locale girano dopo un `toolkit run`.
+pytestmark = pytest.mark.skipif(
+    not os.path.isdir(OUT),
+    reason="out/data assente: eseguire la pipeline in locale per gli smoke test",
+)
+
 DATASETS = [
     "pnrr_progetti",
     "pnrr_gare",
@@ -20,6 +27,7 @@ DATASETS = [
 ]
 
 
+@pytest.mark.smoke
 @pytest.mark.parametrize("slug", DATASETS)
 def test_clean_parquet_exists(slug):
     """Ogni dataset deve avere almeno un clean parquet per il 2026."""
@@ -28,6 +36,7 @@ def test_clean_parquet_exists(slug):
     assert files, f"Nessun clean parquet trovato per {slug}: {pattern}"
 
 
+@pytest.mark.smoke
 @pytest.mark.parametrize("slug", DATASETS)
 def test_clean_parquet_readable(slug):
     """Il clean parquet deve essere leggibile da DuckDB e avere righe > 0."""
@@ -39,6 +48,7 @@ def test_clean_parquet_readable(slug):
     assert df[0] > 0, f"{slug}: 0 righe nel clean parquet"
 
 
+@pytest.mark.smoke
 @pytest.mark.parametrize("slug", DATASETS)
 def test_mart_exists(slug):
     """Ogni dataset deve avere almeno un mart parquet per il 2026."""
@@ -49,6 +59,7 @@ def test_mart_exists(slug):
     assert files, f"Nessun mart parquet trovato per {slug}"
 
 
+@pytest.mark.contract
 def test_progetti_schema():
     """pnrr_progetti deve avere le colonne fondamentali."""
     pattern = os.path.join(OUT, "clean", "pnrr_progetti", "2026", "*_clean.parquet")
@@ -62,6 +73,7 @@ def test_progetti_schema():
     assert required.issubset(set(cols)), f"Colonne mancanti: {required - set(cols)}"
 
 
+@pytest.mark.contract
 def test_pagamenti_tasso_assorbimento():
     """Il tasso di assorbimento PNRR deve essere tra 0% e 100%."""
     pattern = os.path.join(OUT, "clean", "pnrr_pagamenti", "2026", "*_clean.parquet")

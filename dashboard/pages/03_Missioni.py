@@ -1,15 +1,15 @@
 """Missioni — Breakdown per missione e componente PNRR."""
 
-import streamlit as st
 import plotly.express as px
-from sources import query_progetti, fmt_eur, fmt_num
+import streamlit as st
+from sources import fmt_eur, fmt_num, query_progetti
 
 st.title("🎯 Missioni PNRR")
 
 # ── Dati missione ────────────────────────────────────────────────
 miss = query_progetti("""
     SELECT missione, descrizione_missione,
-           COUNT(DISTINCT cup) AS n_progetti,
+           COUNT(*) AS n_progetti,
            ROUND(SUM(fin_pnrr)) AS fin_pnrr,
            ROUND(SUM(fin_totale)) AS fin_totale,
            COUNT(DISTINCT soggetto_attuatore) AS n_soggetti
@@ -58,7 +58,7 @@ missione_sel = st.selectbox("Seleziona missione", miss["descrizione_missione"].t
 
 comp = query_progetti(f"""
     SELECT componente, descrizione_componente,
-           COUNT(DISTINCT cup) AS n_progetti,
+           COUNT(*) AS n_progetti,
            ROUND(SUM(fin_pnrr)) AS fin_pnrr,
            ROUND(SUM(fin_totale)) AS fin_totale,
            COUNT(DISTINCT soggetto_attuatore) AS n_soggetti,
@@ -90,7 +90,7 @@ st.divider()
 st.subheader(f"Stato avanzamento — {missione_sel}")
 stato = query_progetti(f"""
     SELECT stato_avanzamento,
-           COUNT(DISTINCT cup) AS n_progetti,
+           COUNT(*) AS n_progetti,
            ROUND(SUM(fin_pnrr)) AS fin_pnrr
     FROM clean_input
     WHERE descrizione_missione = '{missione_sel.replace("'", "''")}'

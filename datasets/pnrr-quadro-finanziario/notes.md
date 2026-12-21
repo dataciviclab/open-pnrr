@@ -40,4 +40,17 @@ Questo dataset può essere usato come **support** dagli altri dataset PNRR:
 ## Chiave clean
 
 - Chiave naturale: `[codice_univoco_submisura]`, verificata unica su 302 righe (0 duplicati, 0 NULL).
-- `mart_sintesi` è una tabella di sintesi a riga singola: la regola PK usa `n_submisure` come chiave tecnica.
+- `mart_sintesi` è una tabella di sintesi a riga singola: nessuna chiave naturale (deroga esplicita, non usare una misura come PK).
+
+
+## Allineamento standard mart (2026-12-21, review PR #28)
+
+Verifica su run completo (`toolkit run`) del 2026-12-21: clean 302 righe,
+302 `codice_univoco_submisura` distinti, importo totale 194,44 mld; 7 missioni
+(`Intervento` 180 / `Sub-Intervento` 122; `Investimento` 228 / `Riforma` 74;
+`Sovvenzione` 162 / `Prestito` 140). Nessun NULL su missione/descrizione/
+submisura/importo.
+
+- `mart_per_missione` — 7 righe, chiave `[missione]`; somme per missione coerenti col totale (es. M2 58,02 mld, M1 43,46 mld).
+- `mart_sintesi` — 1 riga, **senza PK** (deroga esplicita: non usare una misura come chiave): 302 submisure, 194,44 mld, coerente con `pnrr_tag_clima_digitale.mart_sintesi.tot_importo` (stesso totale a meno di ~1 € di arrotondamento).
+- Regole: aggiunti `not_null` su chiavi e importi; `mart_sintesi` senza PK tecnica. Test: `tests/test_mart_semantica.py`.
