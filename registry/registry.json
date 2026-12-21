@@ -122,7 +122,7 @@
         "pinqua__mart_pinqua_fisico"
       ],
       "last_run": {
-        "at": "2026-12-21T16:03:05.929065+00:00",
+        "at": "2026-12-21T16:57:11.080224+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -270,7 +270,7 @@
         "pnrr_avanzamento_indicatori__mart_per_submisura"
       ],
       "last_run": {
-        "at": "2026-12-21T13:57:09.146841+00:00",
+        "at": "2026-12-21T16:56:05.802105+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -413,7 +413,7 @@
         "pnrr_gare__mart_assenza_cig"
       ],
       "last_run": {
-        "at": "2026-12-21T16:00:04.066550+00:00",
+        "at": "2026-12-21T16:56:09.359012+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -526,7 +526,7 @@
         "pnrr_indicatori_target__mart_per_indicatore"
       ],
       "last_run": {
-        "at": "2026-12-21T16:00:05.745750+00:00",
+        "at": "2026-12-21T16:56:19.546968+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -675,7 +675,7 @@
         "pnrr_pagamenti__mart_composizione_fonte"
       ],
       "last_run": {
-        "at": "2026-12-21T13:45:51.110074+00:00",
+        "at": "2026-12-21T16:56:29.292189+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1029,7 +1029,7 @@
         "pnrr_progetti__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-21T16:00:07.159554+00:00",
+        "at": "2026-12-21T16:56:43.709617+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1150,7 +1150,7 @@
         "pnrr_quadro_finanziario__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-21T13:57:11.820982+00:00",
+        "at": "2026-12-21T16:57:06.646571+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1268,7 +1268,7 @@
         "pnrr_tag_clima_digitale__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-21T13:57:12.993011+00:00",
+        "at": "2026-12-21T16:57:09.233632+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
