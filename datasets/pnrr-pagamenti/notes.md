@@ -46,12 +46,13 @@ Join via CUP/CLP con `pnrr_progetti`.
 
 ## Allineamento standard mart (2026-12-21)
 
-Verifica sul clean locale presente in `out/data/` (**211.901 righe**; la release
-citata sopra del 17/12/2026 con 445.914 righe va rigenerata con raw/clean e
-ricontrollata).
+Verifica su run completo (`toolkit run`: raw → clean → mart) del 2026-12-21: clean
+**445.914 righe**, 441.402 CUP distinti, 219 submisure; finanziamento totale
+218,60 mld (PNRR 165,15), pagamenti 138,03 mld (PNRR 124,26), assorbimento PNRR
+75,24%.
 
-- `mart_submisura` — 213 righe, chiave `[codice_univoco_submisura, descrizione_submisura]`; `n_progetti` è `COUNT(DISTINCT cup)` per submisura (la somma per submisura 207.994 supera i 207.988 CUP distinti del clean perché un CUP può stare in più submisure).
-- `mart_sintesi` — riga singola, PK tecnica `n_progetti_con_pagamenti`: ora conta solo i CUP con `pagamento_totale > 0` (`FILTER`), non tutti i CUP; sul clean locale il valore resta 207.988 perché tutte le righe hanno pagamenti > 0. Tasso assorbimento PNRR 67,42%.
-- `mart_composizione_fonte` — **nuovo** (blocco composition/fonti): 14 righe, chiave `[fonte]`, `importo_eur` e `quota_pct` sul totale `pagamento_totale`. Le 14 voci sono `pagamento_pnrr` + le 13 colonne `pagamento_*`; la somma ricostruisce 114,62 mld a meno di 2 € di arrotondamento per voce. **PNRR è l'88,90%** (101,90 mld); Stato 5,20 mld, Privato 1,78, Stato-FOI 1,40, Stato-Bilancio 1,05, ecc.
-- Caveat per DE: il loader attuale della pagina `pnrr-pagamenti` somma solo Stato/UE/FPOP/Regione/Privato/Altro e **omette PNRR** (composizione su ~12,7 mld invece di 114,6 mld): al passaggio a `mart_composizione_fonte` includere PNRR. `pagamento_stato` e `pagamento_stato_bilancio`/`foi` sono voci distinte (non vanno sommate come se `stato` le contenesse).
+- `mart_submisura` — 219 righe, chiave `[codice_univoco_submisura, descrizione_submisura]`; `n_progetti` è `COUNT(DISTINCT cup)` per submisura (la somma per submisura 441.446 supera i 441.402 CUP distinti del clean perché un CUP può stare in più submisure).
+- `mart_sintesi` — riga singola, PK tecnica `n_progetti_con_pagamenti`: conta solo i CUP con `pagamento_totale > 0` (`FILTER`); sul clean corrente il valore è 441.402 (tutte le righe hanno pagamenti > 0).
+- `mart_composizione_fonte` — **nuovo** (blocco composition/fonti): 14 righe, chiave `[fonte]`, `importo_eur` e `quota_pct` sul totale `pagamento_totale`. Le 14 voci sono `pagamento_pnrr` + le 13 colonne `pagamento_*`; la somma ricostruisce 138,03 mld (differenza ~0,3 € sul clean) e le quote sommano 100,02 per arrotondamento. **PNRR è il 90,03%** (124,26 mld); Stato 5,36 mld (3,89%), Privato 2,34, Stato-Bilancio 1,37, Stato-FOI 1,29, Comune 1,26, ecc.
+- Caveat per DE: il loader attuale della pagina `pnrr-pagamenti` somma solo Stato/UE/FPOP/Regione/Privato/Altro e **omette PNRR** (composizione su ~13,8 mld invece di 138,0 mld): al passaggio a `mart_composizione_fonte` includere PNRR. `pagamento_stato` e `pagamento_stato_bilancio`/`foi` sono voci distinte (non vanno sommate come se `stato` le contenesse).
 - Regole nuove: `not_null` su chiavi/colonne non nullable di `mart_submisura`/`mart_sintesi`, `required_columns`/`primary_key`/`not_null`/`min_rows` 10 su `mart_composizione_fonte`. Test: `tests/test_mart_semantica.py`.

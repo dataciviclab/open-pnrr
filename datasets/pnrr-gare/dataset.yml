@@ -36,9 +36,9 @@ clean:
     delim: ";"
     encoding: "utf-8"
     header: true
-    # Release dicembre 2026: importi italiani con separatori delle migliaia
-    # (es. 1.234,56) e una riga finale malformata. Leggiamo tutto VARCHAR e
-    # normalizziamo con le macro del toolkit nel clean.sql.
+    # Release dicembre 2026: importi misti (interi, virgola italiana, 478 righe
+    # con decimale a punto) e una riga finale malformata; date con anni refuso.
+    # Leggiamo tutto VARCHAR e normalizziamo nel clean.sql.
     all_varchar: true
     null_padding: true
     strict_mode: true

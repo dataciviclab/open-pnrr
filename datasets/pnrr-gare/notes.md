@@ -24,7 +24,8 @@ Il server AEM/Akamai richiede UA browser e, in CI, il fallback proxy.
 
 - Chiave naturale: `[cig, cup, codice_interno_pda]` (validata dal run). `cig` è nullable: assenza per legge — campi `Codice Motivo Assenza CIG` / `Descrizione Motivo Assenza CIG`. `not_null` solo su `cup`.
 - `importo_complessivo_gara`/`importo_aggiudicazione` non sono not_null: record parziali legittimi del source.
-- Release dicembre 2026: importi in formato italiano con separatori delle migliaia; lettura `all_varchar` + macro `normalize_italian_number`; la riga finale malformata senza CUP è scartata dal clean.
+- Release dicembre 2026: formati importi misti — 318.759 righe con 478 valori in decimale a punto (`3250000000.00`, sia importo complessivo sia aggiudicazione) accanto a interi e decimali con virgola. `clean.sql` distingue i due formati (virgola o punto con 1-2 cifre decimali → decimale; altrimenti formato italiano): senza il fix `normalize_italian_number` moltiplicava per 100 quei 478 valori. La riga finale malformata senza CUP è scartata dal clean.
+- Date refuso nella fonte: 1 data pubblicazione (0202-04-10) e 80 date aggiudicazione (anni 0024/0202/1969 ecc.) vengono messe a NULL dal clean (intervallo 1990–2100). Dopo il clean: 12.641 righe senza `data_pubblicazione_cig`, 134.609 senza `data_aggiudicazione_definitiva`. Test di regressione: `tests/test_clean_gare.py`.
 
 ## Confronto con ANAC (2026-08-05)
 
@@ -41,10 +42,11 @@ PNRR_Gare NON è ridondante rispetto ad ANAC (master, 6,08M CIG):
 
 ## Allineamento standard mart (2026-12-21)
 
-Verifica su clean locale (282.655 righe; `out/data/`), nessuna modifica a raw/clean.
+Verifica su run completo (`toolkit run`: raw → clean → mart) del 2026-12-21: clean
+318.759 righe, 20 colonne.
 
-- `mart_submisura` — 182 righe, chiave `[codice_univoco_submisura]`; `n_gare` 282.655 e `tot_importo_aggiudicazione` 232,57 mld riconciliano col clean. Grano snapshot: submisura × misure (n_gare, n_cig, n_cup, importi, n_aggiudicate).
-- `mart_procedura` — 45 righe (44 procedure valorizzate + `NON DICHIARATA` per 616 righe con procedura NULL/vuota), chiave `[descrizione_procedura_aggiudicazione]`. La scheda DE sui dati clean esclude le righe NULL: al passaggio ai mart decidere se tenere `NON DICHIARATA` o filtrare.
-- `mart_serie_anno` — **nuovo** (serie per KPI/series): 24 anni (1998-2026), chiave `[anno]`, colonne `n_gare`, `n_cig`, `n_cup`, `tot_importo_complessivo`, `tot_importo_aggiudicazione`, `pct_aggiudicazione`. Costruito su `data_pubblicazione_cig`; **12.102 righe senza data restano in `mart_sintesi` ma non nella serie**. Anni pre-2018 molto radi (la pagina DE filtra dal 2018).
-- `mart_sintesi` — **nuovo** (KPI, riga singola, PK tecnica `n_gare`): 282.655 gare, 244.510 CIG distinti (25.250 righe senza CIG), 63.499 CUP, 384,04 mld importo complessivo, 232,57 mld aggiudicato, 60,56%; `min/max_data_pubblicazione` 1998-09-08 / 2026-06-11.
-- Regole: `required_columns`/`primary_key` esistenti + `not_null` su chiavi nuove e `min_rows` (`mart_serie_anno` 15, `mart_sintesi` 1). Test: `tests/test_mart_semantica.py`.
+- `mart_submisura` — 188 righe, chiave `[codice_univoco_submisura]`; `n_gare` 318.759 e `tot_importo_aggiudicazione` 300,63 mld riconciliano col clean. Grano snapshot: submisura × misure (n_gare, n_cig, n_cup, importi, n_aggiudicate).
+- `mart_procedura` — 46 righe (45 procedure valorizzate + `NON DICHIARATA` per 618 righe con procedura NULL/vuota), chiave `[descrizione_procedura_aggiudicazione]`. La scheda DE sui dati clean esclude le righe NULL: al passaggio ai mart decidere se tenere `NON DICHIARATA` o filtrare.
+- `mart_serie_anno` — **nuovo** (serie per KPI/series): 25 anni (1998-2026), chiave `[anno]`, colonne `n_gare`, `n_cig`, `n_cup`, `tot_importo_complessivo`, `tot_importo_aggiudicazione`, `pct_aggiudicazione`. Costruito su `data_pubblicazione_cig`; **12.641 righe senza data restano in `mart_sintesi` ma non nella serie** (306.118 gare nella serie vs 318.759 totali). Anni pre-2018 molto radi (la pagina DE filtra dal 2018).
+- `mart_sintesi` — **nuovo** (KPI, riga singola, PK tecnica `n_gare`): 318.759 gare, 270.567 CIG distinti (27.676 righe senza CIG), 66.117 CUP, 503,53 mld importo complessivo, 300,63 mld aggiudicato, 59,70%; `min/max_data_pubblicazione` 1998-09-08 / 2026-11-12.
+- Regole: `required_columns`/`primary_key` esistenti + `not_null` su chiavi nuove e `min_rows` (`mart_serie_anno` 15, `mart_sintesi` 1). Test: `tests/test_mart_semantica.py`, `tests/test_clean_gare.py`.
