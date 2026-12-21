@@ -80,12 +80,14 @@ mart:
   validate:
     table_rules:
       mart_per_missione:
-        required_columns: [missione, descrizione_missione, n_indicatori, n_con_valore, n_non_disponibile, pct_realizzazione]
+        required_columns: [missione, descrizione_missione, n_osservazioni, n_indicatori, n_con_valore, n_non_disponibile, pct_realizzazione]
         primary_key: [missione]
+        not_null: [missione, descrizione_missione, n_osservazioni, n_indicatori]
         min_rows: 5
       mart_per_submisura:
-        required_columns: [codice_univoco_submisura, descrizione_submisura, n_indicatori, n_con_valore, pct_realizzazione]
+        required_columns: [codice_univoco_submisura, descrizione_submisura, n_osservazioni, n_indicatori, n_con_valore, n_non_disponibile, pct_realizzazione]
         primary_key: [codice_univoco_submisura]
+        not_null: [codice_univoco_submisura, descrizione_submisura, n_osservazioni, n_indicatori]
         min_rows: 50
 
 validation:

@@ -28,7 +28,7 @@ Per ogni CUP-CLP del PNRR, gli indicatori target associati:
 - Codice indicatore (es. T0081, C7)
 - Descrizione indicatore
 - Unità di misura
-- Tipo (Target / Base)
+- Tipo (Target / Base; nel file corrente tutti i 357.183 record sono `Target`)
 - Valore realizzato vs programmato
 - Periodo (mese + anno)
 
@@ -41,3 +41,17 @@ Per ogni CUP-CLP del PNRR, gli indicatori target associati:
 
 - Dataset complementari: `pnrr_progetti`, `pnrr_pagamenti`
 - Aggiornamento: il file CSV viene aggiornato periodicamente da SoGeI
+
+
+## Allineamento standard mart (2026-12-21)
+
+Verifica su run completo (`toolkit run`) del 2026-12-21: clean 357.183 righe,
+322 indicatori, 187 submisure, 240.558 CUP distinti; `anno` NULL 64.764,
+`mese` NULL 64.763 (un record ha `mese='0'`); chiave naturale unica e **un solo
+record per `(cup, codice_locale_progetto, codice_indicatore)`** (nessuna
+duplicazione di periodo, quindi la somma per progetto è corretta). `data_estrazione`
+è vuota in tutti i record.
+
+- `mart_avanzamento` — 322 righe, chiave `[codice_indicatore]`; `n_valori_realizzati` conta righe con `valore_realizzato` non NULL (= numero righe, il campo non è mai NULL); `pct_realizzazione` = somma realizzato / somma programmato. **Caveat**: può esplodere su denominatori piccoli (max T0307: 320.717,41%, realizzato 1.860.161 su programmato 580): non usarlo per ranking senza guardia; usare i totali.
+- `mart_per_submisura` — 187 righe, chiave `[codice_univoco_submisura]`; aggiunti `n_righe`, `tot_valore_realizzato`, `tot_valore_programmato` e `pct_realizzazione` (rapporto ponderato sui totali). `pct_realizzazione_medio` resta la media non pesata dei rapporti riga per riga (quick check: M5C2I2.02.03 115.271,71% vs ponderato 34,07%; M4C1I3.03.00 12.780,60% vs 37,07%) ed è documentata come storica.
+- Regole: `required_columns` estese, `not_null` su chiavi/descrizioni/conteggi. Test: `tests/test_mart_semantica.py`.

@@ -206,3 +206,104 @@ def test_mart_sintesi_progetti() -> None:
     assert row["n_cup"] == 2
     assert row["tot_fin_pnrr"] == 175
     assert row["tot_fin_totale"] == 255
+
+
+AVANZAMENTO = REPO_ROOT / "datasets" / "pnrr-avanzamento-indicatori" / "sql"
+INDICATORI_TARGET = REPO_ROOT / "datasets" / "pnrr-indicatori-target" / "sql"
+TAG = REPO_ROOT / "datasets" / "pnrr-tag-clima-digitale" / "sql"
+QUADRO = REPO_ROOT / "datasets" / "pnrr-quadro-finanziario" / "sql"
+
+
+@pytest.mark.parametrize(
+    "sql_path",
+    [AVANZAMENTO / "mart_per_missione.sql", AVANZAMENTO / "mart_per_submisura.sql"],
+    ids=["missione", "submisura"],
+)
+def test_mart_avanzamento_non_disponibile_case_insensitive(sql_path: Path) -> None:
+    """`valore_non_disponibile` è 'sì' minuscolo nella fonte: va contato."""
+    rows = run_mart(
+        sql_path,
+        columns=[
+            "missione", "descrizione_missione", "codice_univoco_submisura",
+            "descrizione_submisura", "codice_indicatore", "valore_indicatore",
+            "valore_non_disponibile",
+        ],
+        values=(
+            "('M1','Missione','SUB1','Sub','IND1',1,'sì'),"
+            "('M1','Missione','SUB1','Sub','IND1',0,'No'),"
+            "('M1','Missione','SUB1','Sub','IND2',2,'Sì')"
+        ),
+    )
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["n_osservazioni"] == 3
+    assert row["n_indicatori"] == 2
+    assert row["n_con_valore"] == 2
+    assert row["n_non_disponibile"] == 2
+    assert row["pct_realizzazione"] == pytest.approx(66.67)
+
+
+def test_mart_per_submisura_indicatori_target_pct_ponderata() -> None:
+    """La quota sui totali non è la media non pesata dei rapporti per riga."""
+    rows = run_mart(
+        INDICATORI_TARGET / "mart_per_submisura.sql",
+        columns=[
+            "codice_univoco_submisura", "descrizione_submisura",
+            "codice_indicatore", "cup", "valore_realizzato", "valore_programmato",
+        ],
+        values=(
+            "('SUB1','Sub','I1','CUP1',100,100),"
+            "('SUB1','Sub','I2','CUP2',0,1000)"
+        ),
+    )
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["n_righe"] == 2
+    assert row["n_indicatori"] == 2
+    assert row["n_cup"] == 2
+    assert row["tot_valore_realizzato"] == 100
+    assert row["tot_valore_programmato"] == 1100
+    # media non pesata dei rapporti: (100% + 0%) / 2 = 50%
+    assert row["pct_realizzazione_medio"] == pytest.approx(50.0)
+    # rapporto ponderato sui totali: 100 / 1100 = 9.09%
+    assert row["pct_realizzazione"] == pytest.approx(9.09)
+
+
+def test_mart_sintesi_tag_clima_digitale_conta_submisure_distinte() -> None:
+    """Due righe della stessa submisura: n_submisure=1, n_righe=2, somme su righe."""
+    rows = run_mart(
+        TAG / "mart_sintesi.sql",
+        columns=[
+            "codice_univoco_submisura", "importo_campo_intervento",
+            "importo_clima", "importo_digitale",
+        ],
+        values=(
+            "('SUB1',100,50,20),"
+            "('SUB1',300,100,80)"
+        ),
+    )
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["n_submisure"] == 1
+    assert row["n_righe"] == 2
+    assert row["tot_importo"] == 400
+    assert row["tot_clima"] == 150
+    assert row["tot_digitale"] == 100
+    assert row["pct_clima"] == pytest.approx(37.5)
+    assert row["pct_digitale"] == pytest.approx(25.0)
+
+
+def test_mart_per_missione_quadro_finanziario() -> None:
+    rows = run_mart(
+        QUADRO / "mart_per_missione.sql",
+        columns=["missione", "descrizione_missione", "importo_totale"],
+        values=(
+            "('M1','Digitalizzazione',100),"
+            "('M1','Digitalizzazione',50),"
+            "('M2','Rivoluzione verde',200)"
+        ),
+    )
+    by_m = {row["missione"]: row for row in rows}
+    assert by_m["M1"]["n_submisure"] == 2
+    assert float(by_m["M1"]["importo_totale"]) == pytest.approx(150.0)
+    assert float(by_m["M2"]["importo_totale"]) == pytest.approx(200.0)

@@ -82,10 +82,12 @@ mart:
       mart_per_missione:
         required_columns: [missione, descrizione_missione, n_submisure, importo_totale]
         primary_key: [missione]
+        not_null: [missione, descrizione_missione, n_submisure, importo_totale]
         min_rows: 5
       mart_sintesi:
         required_columns: [n_submisure, importo_totale]
         primary_key: [n_submisure]
+        not_null: [n_submisure, importo_totale]
         min_rows: 1
 
 validation:

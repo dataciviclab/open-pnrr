@@ -74,8 +74,9 @@ mart:
   validate:
     table_rules:
       mart_sintesi:
-        required_columns: [n_submisure, tot_importo, tot_clima, tot_digitale, pct_clima, pct_digitale]
+        required_columns: [n_submisure, n_righe, tot_importo, tot_clima, tot_digitale, pct_clima, pct_digitale]
         primary_key: [n_submisure]
+        not_null: [n_submisure, n_righe, tot_importo, tot_clima, tot_digitale]
         min_rows: 1
 
 validation:

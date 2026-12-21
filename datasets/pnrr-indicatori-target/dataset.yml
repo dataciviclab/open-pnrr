@@ -75,10 +75,12 @@ mart:
       mart_avanzamento:
         required_columns: [codice_indicatore, descrizione_indicatore, n_cup, n_valori_realizzati, valore_realizzato_totale, valore_programmato_totale, pct_realizzazione]
         primary_key: [codice_indicatore]
+        not_null: [codice_indicatore, descrizione_indicatore, n_cup, n_valori_realizzati]
         min_rows: 50
       mart_per_submisura:
-        required_columns: [codice_univoco_submisura, descrizione_submisura, n_indicatori, n_cup, pct_realizzazione_medio]
+        required_columns: [codice_univoco_submisura, descrizione_submisura, n_righe, n_indicatori, n_cup, tot_valore_realizzato, tot_valore_programmato, pct_realizzazione_medio, pct_realizzazione]
         primary_key: [codice_univoco_submisura]
+        not_null: [codice_univoco_submisura, descrizione_submisura, n_righe, n_indicatori, n_cup]
         min_rows: 50
 
 validation:
