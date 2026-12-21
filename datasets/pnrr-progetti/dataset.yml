@@ -142,8 +142,7 @@ mart:
         min_rows: 10
       mart_sintesi:
         required_columns: [n_progetti, n_cup, tot_fin_pnrr, tot_fin_totale]
-        # tabella a riga singola: PK tecnica su n_progetti
-        primary_key: [n_progetti]
+        # tabella a riga singola: nessuna chiave naturale (deroga documentata in notes.md)
         not_null: [n_progetti, n_cup, tot_fin_pnrr, tot_fin_totale]
         min_rows: 1
 

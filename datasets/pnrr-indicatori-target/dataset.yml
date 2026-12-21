@@ -68,8 +68,11 @@ mart:
       sql: "sql/mart_avanzamento.sql"
     - name: "mart_per_submisura"
       sql: "sql/mart_per_submisura.sql"
+    - name: "mart_per_indicatore"
+      sql: "sql/mart_per_indicatore.sql"
   required_tables:
     - mart_avanzamento
+    - mart_per_indicatore
   validate:
     table_rules:
       mart_avanzamento:
@@ -78,10 +81,15 @@ mart:
         not_null: [codice_indicatore, descrizione_indicatore, n_cup, n_valori_realizzati]
         min_rows: 50
       mart_per_submisura:
-        required_columns: [codice_univoco_submisura, descrizione_submisura, n_righe, n_indicatori, n_cup, tot_valore_realizzato, tot_valore_programmato, pct_realizzazione_medio, pct_realizzazione]
+        required_columns: [codice_univoco_submisura, descrizione_submisura, n_righe, n_indicatori, n_cup, n_indicatori_valutabili, n_indicatori_target_raggiunto, quota_indicatori_target_raggiunto_pct, pct_realizzazione_medio]
         primary_key: [codice_univoco_submisura]
-        not_null: [codice_univoco_submisura, descrizione_submisura, n_righe, n_indicatori, n_cup]
+        not_null: [codice_univoco_submisura, descrizione_submisura, n_righe, n_indicatori, n_cup, n_indicatori_valutabili, n_indicatori_target_raggiunto]
         min_rows: 50
+      mart_per_indicatore:
+        required_columns: [codice_univoco_submisura, descrizione_submisura, codice_indicatore, descrizione_indicatore, unita_misura, descrizione_unita_misura, n_righe, n_cup, tot_valore_realizzato, tot_valore_programmato, pct_realizzazione, target_raggiunto]
+        primary_key: [codice_univoco_submisura, codice_indicatore]
+        not_null: [codice_univoco_submisura, descrizione_submisura, codice_indicatore, descrizione_indicatore, unita_misura, n_righe, n_cup, tot_valore_realizzato, tot_valore_programmato]
+        min_rows: 100
 
 validation:
   fail_on_error: true

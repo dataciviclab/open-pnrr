@@ -43,15 +43,32 @@ Per ogni CUP-CLP del PNRR, gli indicatori target associati:
 - Aggiornamento: il file CSV viene aggiornato periodicamente da SoGeI
 
 
-## Allineamento standard mart (2026-12-21)
+## Allineamento standard mart (2026-12-21, review PR #28)
 
-Verifica su run completo (`toolkit run`) del 2026-12-21: clean 357.183 righe,
-322 indicatori, 187 submisure, 240.558 CUP distinti; `anno` NULL 64.764,
-`mese` NULL 64.763 (un record ha `mese='0'`); chiave naturale unica e **un solo
-record per `(cup, codice_locale_progetto, codice_indicatore)`** (nessuna
-duplicazione di periodo, quindi la somma per progetto è corretta). `data_estrazione`
-è vuota in tutti i record.
+Verifica su run `toolkit run` del 2026-12-21: clean 357.183 righe, 322 indicatori,
+187 submisure, 240.558 CUP distinti; `anno` NULL 64.764, `mese` NULL 64.763 (un record
+ha `mese='0'`); chiave naturale unica e un solo record per `(cup, codice_locale_progetto,
+codice_indicatore)`; `data_estrazione` vuota in tutti i record.
 
-- `mart_avanzamento` — 322 righe, chiave `[codice_indicatore]`; `n_valori_realizzati` conta righe con `valore_realizzato` non NULL (= numero righe, il campo non è mai NULL); `pct_realizzazione` = somma realizzato / somma programmato. **Caveat**: può esplodere su denominatori piccoli (max T0307: 320.717,41%, realizzato 1.860.161 su programmato 580): non usarlo per ranking senza guardia; usare i totali.
-- `mart_per_submisura` — 187 righe, chiave `[codice_univoco_submisura]`; aggiunti `n_righe`, `tot_valore_realizzato`, `tot_valore_programmato` e `pct_realizzazione` (rapporto ponderato sui totali). `pct_realizzazione_medio` resta la media non pesata dei rapporti riga per riga (quick check: M5C2I2.02.03 115.271,71% vs ponderato 34,07%; M4C1I3.03.00 12.780,60% vs 37,07%) ed è documentata come storica.
-- Regole: `required_columns` estese, `not_null` su chiavi/descrizioni/conteggi. Test: `tests/test_mart_semantica.py`.
+- `mart_avanzamento` — 322 righe, chiave `[codice_indicatore]`; `n_valori_realizzati`
+  conta righe con `valore_realizzato` non NULL; `pct_realizzazione` = somma realizzato /
+  somma programmato. **Caveat**: può esplodere su denominatori piccoli (max T0307:
+  320.717,41%, realizzato 1.860.161 su programmato 580): non usarlo per ranking senza
+  guardia.
+- `mart_per_submisura` — 187 righe, chiave `[codice_univoco_submisura]`: `n_righe`,
+  `n_indicatori`, `n_cup`, `n_indicatori_valutabili` (programmato > 0; 361 su 364),
+  `n_indicatori_target_raggiunto` (103), `quota_indicatori_target_raggiunto_pct`, più la
+  storica `pct_realizzazione_medio`. **Niente somme/percentuali ponderate tra indicatori**:
+  21 submisure su 187 mescolano unità di misura diverse (es. `12.0` e `27.0`). La quota
+  è calcolata prima per indicatore (somma realizzato ≥ somma programmato).
+- `mart_per_indicatore` — **nuovo**, 364 righe, chiave `[codice_univoco_submisura,
+  codice_indicatore]`: descrizione, `unita_misura`, `n_righe`, `n_cup`,
+  `tot_valore_realizzato`, `tot_valore_programmato`, `pct_realizzazione` e
+  `target_raggiunto`. Ogni indicatore ha una sola unità (0 indicatori con più unità):
+  la ponderazione è valida dentro l'indicatore, non tra indicatori con unità diverse.
+  103 target raggiunti, 3 `pct_realizzazione` NULL (programmato 0); max 320.717,41%
+  (T0307, stesso caveat del denominatore).
+- **Cambi di contratto**: `mart_per_submisura` aggiunge `n_righe`, `n_indicatori_valutabili`,
+  `n_indicatori_target_raggiunto`, `quota_indicatori_target_raggiunto_pct`; non espone
+  `tot_valore_realizzato`/`tot_valore_programmato`/`pct_realizzazione` (non validi tra
+  unità miste). `mart_per_indicatore` nuovo. Test: `tests/test_mart_semantica.py`.

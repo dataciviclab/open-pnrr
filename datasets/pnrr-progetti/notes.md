@@ -121,14 +121,14 @@ Il server AEM/Akamai richiede UA browser e, in CI, il fallback proxy.
 | `opencoesione_progetti` | CUP | Doppio finanziamento? |
 | `bdap_anagrafe_enti` | CF | Chi sono i soggetti attuatori? |
 
-## Allineamento standard mart (2026-12-21)
+## Allineamento standard mart (2026-12-21, review PR #28)
 
 Verifica sul clean locale (291.398 righe, 285.994 CUP distinti; `out/data/`).
 Un progetto = riga clean (`cup` + `codice_locale_progetto`, unico su questo
 snapshot); un CUP può avere più progetti (fino a 1.163 righe in un caso).
 
-- `mart_missione` — 17 righe, chiave `[missione, descrizione_missione, componente, descrizione_componente]`; **corretto** `n_progetti` da `COUNT(DISTINCT cup)` a `COUNT(*)` (righe/progetti, coerente con la scheda DE) e aggiunto `n_cup` (CUP distinti). Somme: 291.398 progetti, 285.999 CUP per missione (5 CUP compaiono in più componenti), 171,32 mld PNRR.
-- `mart_stato_avanzamento` — 5 righe, chiave `[stato_avanzamento]`; stesso fix: `n_progetti` = righe (In Corso 169.179, Concluso 122.199, Da Attivare 18) e nuovo `n_cup` (166.193 In Corso, 119.968 Concluso). `pct_fin_pnrr` è la quota del finanziamento PNRR per stato. Nota: `N/A` e `N/A2` (1 riga/progetto ciascuna, ~13,4 e 13,95 mld) sono valori della fonte, non normalizzati.
-- `mart_composizione_fase_iter` — **nuovo** (blocco composition): 26 righe, chiave `[fase_iter]`, `n_progetti`, `n_cup`, `tot_fin_pnrr`, `tot_fin_totale`, `quota_pct` sul numero di progetti; fase vuota/NULL → `NON DISPONIBILE`.Le fasi top: COLLAUDO 34,95%, VERIFICA DI CONFORMITÀ/REGOLARE ESECUZIONE 23,41%, ESECUZIONE INVESTIMENTI 20,72%.
-- `mart_sintesi` — **nuovo** (KPI, riga singola, PK tecnica `n_progetti`): 291.398 progetti, 285.994 CUP, 171,32 mld PNRR, 234,18 mld totale.
-- Regole aggiornate (`n_cup` in `required_columns`, `not_null` su chiavi e conteggi) e aggiunte per i due mart nuovi; test: `tests/test_mart_semantica.py`.
+- `mart_missione` — 17 righe, chiave `[missione, descrizione_missione, componente, descrizione_componente]`; `n_progetti` = righe (291.398), `n_cup` = CUP distinti. Somme: 171,32 mld PNRR. `n_cup` **non è additivo** tra righe: 285.999 CUP per missione vs 285.994 distinti (5 CUP in più componenti).
+- `mart_stato_avanzamento` — 5 righe, chiave `[stato_avanzamento]`; `n_progetti` = righe (In Corso 169.179, Concluso 122.199, Da Attivare 18) e `n_cup` (166.193 In Corso, 119.968 Concluso). `pct_fin_pnrr` è la quota del finanziamento PNRR per stato. Nota: `N/A` e `N/A2` (1 riga/progetto ciascuna, 13,4 e 13,95 mld) sono valori della fonte, non normalizzati.
+- `mart_composizione_fase_iter` — **nuovo**: 26 righe, chiave `[fase_iter]`, `n_progetti`, `n_cup`, `tot_fin_pnrr`, `tot_fin_totale`, `quota_pct` sul numero di progetti. Clean: spazi doppi collassati (`ESECUZIONE INVESTIMENTI`); etichetta della fonte `Fase non disponibile` e valori vuoti/NULL → `NON DISPONIBILE` (11.675 progetti, 4,01%, 31,55 mld). Fasi top: COLLAUDO 34,95%, VERIFICA DI CONFORMITÀ/REGOLARE ESECUZIONE 23,41%, ESECUZIONE INVESTIMENTI 20,72%.
+- `mart_sintesi` — **nuovo** (KPI, riga singola, **senza PK**: deroga esplicita, non usare una misura come chiave): 291.398 progetti, 285.994 CUP, 171,32 mld PNRR, 234,18 mld totale.
+- **Cambi di contratto**: `n_progetti` prima era `COUNT(DISTINCT cup)` in `mart_missione`/`mart_stato_avanzamento`, ora conta le righe clean (CUP + codice_locale_progetto); `n_cup` è nuovo e non additivo. Dashboard in repo allineata a `COUNT(*)`. Test: `tests/test_mart_semantica.py`.

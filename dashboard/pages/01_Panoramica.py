@@ -1,15 +1,15 @@
 """Panoramica — Visione d'insieme del PNRR italiano."""
 
-import streamlit as st
 import plotly.express as px
-from sources import query_progetti, query_pagamenti, query_gare, fmt_eur, fmt_num
+import streamlit as st
+from sources import fmt_eur, fmt_num, query_gare, query_pagamenti, query_progetti
 
 st.title("📊 Panoramica PNRR")
 
 # ── KPI principali ────────────────────────────────────────────────
 kpi = query_progetti("""
     SELECT
-        COUNT(DISTINCT cup) AS n_progetti,
+        COUNT(*) AS n_progetti,
         ROUND(SUM(fin_pnrr)) AS fin_pnrr,
         ROUND(SUM(fin_totale)) AS fin_totale,
         SUM(CASE WHEN stato_avanzamento = 'Concluso' THEN 1 ELSE 0 END) AS conclusi,
@@ -67,7 +67,7 @@ st.divider()
 # ── Stato avanzamento ─────────────────────────────────────────────
 st.subheader("Stato di avanzamento progetti")
 stato = query_progetti("""
-    SELECT stato_avanzamento, COUNT(DISTINCT cup) AS n_progetti,
+    SELECT stato_avanzamento, COUNT(*) AS n_progetti,
            ROUND(SUM(fin_pnrr)) AS fin_pnrr
     FROM clean_input GROUP BY 1 ORDER BY 3 DESC
 """)
@@ -91,7 +91,7 @@ st.divider()
 st.subheader("Top missioni per finanziamento")
 miss = query_progetti("""
     SELECT missione, descrizione_missione,
-           COUNT(DISTINCT cup) AS n_progetti,
+           COUNT(*) AS n_progetti,
            ROUND(SUM(fin_pnrr)) AS fin_pnrr
     FROM clean_input GROUP BY 1, 2 ORDER BY 4 DESC
 """)

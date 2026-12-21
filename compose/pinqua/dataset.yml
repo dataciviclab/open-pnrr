@@ -95,7 +95,7 @@ mart:
         min_rows: 15
       mart_pinqua_catena:
         required_columns: [cup, finanziato_pnrr, aggiudicato_cig, aggiudicato_senza_cig, pagato_pnrr, pct_aggiudicato_cig]
-        primary_key: [cup]
+        # tabella a riga singola: nessuna chiave naturale (deroga documentata in notes.md)
         min_rows: 1
       mart_pinqua_gare:
         primary_key: [cig]

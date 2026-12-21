@@ -26,4 +26,5 @@ Download: `http_file` (toolkit; UA browser + proxy fallback in CI)
 | Tabella | Grano | Contenuto |
 |---|---|---|
 | `mart_avanzamento` | indicatore | n CUP, valori realizzati/sommatorie, % realizzazione per indicatore |
-| `mart_per_submisura` | submisura | n indicatori, n CUP, % realizzazione medio per submisura |
+| `mart_per_submisura` | submisura | n righe, indicatori (valutabili/target raggiunto), CUP; quota indicatori raggiunti |
+| `mart_per_indicatore` | submisura × indicatore | unità di misura, n righe/CUP, valori e % realizzazione dentro l'indicatore |

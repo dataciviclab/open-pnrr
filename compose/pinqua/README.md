@@ -11,15 +11,15 @@ seguire ogni intervento lungo tutta la catena:
 | Passo | Fonte | Valore | Su finanziato |
 |---|---|---:|---:|
 | finanziato | `pnrr_progetti` | **2.540,8 mln** | — |
-| appaltato con CIG | `pnrr_gare` (6.887 CIG) | **2.209,0 mln** | **86,9%** |
-| appaltato senza CIG | `pnrr_gare` (178 righe) | 161,2 mln | 6,3% |
+| appaltato con CIG | `pnrr_gare` (6.777 CIG) | **2.171,8 mln** | **85,5%** |
+| appaltato senza CIG valido | `pnrr_gare` (313 righe: 178 assenze + 135 CIG non validi) | 212,3 mln | 8,4% |
 | aggiudicazione ANAC | `anac_aggiudicazioni/mart_dettaglio` (4.295 CIG) | 2.152,2 mln | 84,7% |
 | avanzamento | `anac_stati_avanzamento/mart_cig_sal` (849 CIG) | 41 CIG con SAL in ritardo (126 SAL) | — |
 | pagato | `pnrr_pagamenti` | **1.866,2 mln** | **73,4%** |
 
-**Il 103,8% che si ottiene sommando le righe di `pnrr_gare` è un artefatto**: 199 CIG sono
-duplicati (767 righe, fino a 15 righe per CIG; un contratto che copre più CUP/interventi) con lo
-stesso importo. La somma corretta è **un importo per CIG** (2.209,0 mln = 86,9%). Vedi
+**Il 95,4% che si ottiene sommando le righe di `pnrr_gare` è un artefatto**: 190 CIG sono
+duplicati (543 righe in eccesso, fino a 15 righe per CIG; un contratto che copre più CUP/interventi) con lo
+stesso importo. La somma corretta è **un importo per CIG** (2.171,8 mln = 85,5%). Vedi
 `mart_pinqua_catena`: `aggiudicato_cig` e `aggiudicato_senza_cig` sono separati proprio per non
 mescolare le due semantiche.
 
@@ -75,7 +75,7 @@ precedente e si allinea al ciclo successivo.
   `M5C2I2.03.01` in `pnrr_gare` e `pnrr_pagamenti`.
 - **`aggiudicato` può superare `fin_pnrr`** per un singolo intervento: la gara copre il
   contratto intero, il finanziamento PNRR solo la sua quota. A livello aggregato la lettura
-  corretta è **86,9%** (2.209,0 / 2.540,8); il 103,8% è la somma per riga, gonfiata dai 199
+  corretta è **85,5%** (2.171,8 / 2.540,8); il 95,4% è la somma per riga, gonfiata dai 190
   CIG duplicati (run 2026-12-21). Non usarlo.
 - **10 CUP su 909 sono multi-comune** (fino a 29): nei mart comunale e regionale i costi
   sono ripartiti in parti uguali, altrimenti la somma gonfia (3,69 vs 3,25 mld). I tre mart
@@ -84,9 +84,9 @@ precedente e si allinea al ciclo successivo.
   con importo, il nostro importo per CIG somma 2.148,7 mln, ANAC 2.152,2 mln (+0,2%). Non è un
   errore di join: i due campi non misurano la stessa cosa (quota PNRR vs importo del contratto).
   Non sommarli e non sceglierne uno in silenzio.
-- **ANAC copre il valore, non il numero**: 2.592 CIG su 6.887 non hanno un'aggiudicazione ANAC,
-  ma valgono 60,3 mln (2,4%): sono micro-affidamenti.
-- **Il SAL copre 849 CIG su 6.887 (12,3%)**: 808 in linea, 41 con almeno un SAL in ritardo (126
+- **ANAC copre il valore, non il numero**: 2.482 CIG su 6.777 non hanno un'aggiudicazione ANAC,
+  ma valgono 23,1 mln (1,1%): sono micro-affidamenti.
+- **Il SAL copre 849 CIG su 6.777 (12,5%)**: 808 in linea, 41 con almeno un SAL in ritardo (126
   SAL in ritardo in totale). L'assenza di SAL non significa lavori fermi: significa nessun
   avanzamento comunicato ad ANAC.
 - **Importo SAL**: `importo_sal` nella fonte ANAC è cumulativo per serie; `mart_pinqua_gare`

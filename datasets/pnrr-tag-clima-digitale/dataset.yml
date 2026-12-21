@@ -75,7 +75,7 @@ mart:
     table_rules:
       mart_sintesi:
         required_columns: [n_submisure, n_righe, tot_importo, tot_clima, tot_digitale, pct_clima, pct_digitale]
-        primary_key: [n_submisure]
+        # tabella a riga singola: nessuna chiave naturale (deroga documentata in notes.md)
         not_null: [n_submisure, n_righe, tot_importo, tot_clima, tot_digitale]
         min_rows: 1
 

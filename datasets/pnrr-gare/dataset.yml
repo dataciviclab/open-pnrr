@@ -51,6 +51,7 @@ clean:
     - cup
     - codice_locale_progetto
     - cig
+    - cig_stato
     - cig_accordo_quadro
     - codice_procedura_utente
     - modalita_realizzazione
@@ -85,33 +86,40 @@ mart:
       sql: "sql/mart_serie_anno.sql"
     - name: "mart_sintesi"
       sql: "sql/mart_sintesi.sql"
+    - name: "mart_assenza_cig"
+      sql: "sql/mart_assenza_cig.sql"
   required_tables:
     - mart_submisura
     - mart_serie_anno
     - mart_sintesi
+    - mart_assenza_cig
   validate:
     table_rules:
       mart_submisura:
-        required_columns: [codice_univoco_submisura, descrizione_submisura, n_gare, tot_importo_aggiudicazione]
+        required_columns: [codice_univoco_submisura, descrizione_submisura, n_gare, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione, media_importo_aggiudicazione, n_aggiudicate]
         primary_key: [codice_univoco_submisura]
-        not_null: [codice_univoco_submisura, descrizione_submisura, n_gare]
+        not_null: [codice_univoco_submisura, descrizione_submisura, n_gare, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione]
         min_rows: 100
       mart_procedura:
-        required_columns: [descrizione_procedura_aggiudicazione, n_gare, tot_importo_aggiudicazione]
+        required_columns: [descrizione_procedura_aggiudicazione, n_gare, tot_importo_aggiudicazione, media_importo_aggiudicazione, n_aggiudicate]
         primary_key: [descrizione_procedura_aggiudicazione]
         not_null: [descrizione_procedura_aggiudicazione, n_gare]
         min_rows: 5
       mart_serie_anno:
-        required_columns: [anno, n_gare, n_cig, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione, pct_aggiudicazione]
+        required_columns: [anno, n_gare, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione, pct_aggiudicazione]
         primary_key: [anno]
-        not_null: [anno, n_gare, n_cig, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione]
+        not_null: [anno, n_gare, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione]
         min_rows: 15
       mart_sintesi:
-        required_columns: [n_gare, n_cig, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione, pct_aggiudicazione, min_data_pubblicazione, max_data_pubblicazione]
-        # tabella a riga singola: PK tecnica su n_gare
-        primary_key: [n_gare]
-        not_null: [n_gare, n_cig, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione]
+        required_columns: [n_gare, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione, pct_aggiudicazione, min_data_pubblicazione, max_data_pubblicazione, n_righe_clean, n_righe_con_cig, n_righe_senza_cig, n_righe_cig_non_valido]
+        # tabella a riga singola: nessuna chiave naturale (deroga documentata in notes.md)
+        not_null: [n_gare, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione, n_righe_clean, n_righe_con_cig, n_righe_senza_cig, n_righe_cig_non_valido]
         min_rows: 1
+      mart_assenza_cig:
+        required_columns: [cig_stato, codice_motivo_assenza_cig, descrizione_motivo_assenza_cig, n_righe, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione]
+        primary_key: [cig_stato, codice_motivo_assenza_cig]
+        not_null: [cig_stato, codice_motivo_assenza_cig, n_righe, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione]
+        min_rows: 10
 
 validation:
   fail_on_error: true

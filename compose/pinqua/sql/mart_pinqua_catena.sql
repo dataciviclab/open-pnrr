@@ -2,10 +2,11 @@
 -- finanziato (progetti) -> appaltato (gare) -> pagato (pagamenti).
 --
 -- ATTENZIONE alla semantica: `pnrr_gare` ha CIG duplicati (un contratto che copre
--- piu' CUP/interventi, 157 CIG con lo stesso importo) e righe senza CIG. Sommare le
--- righe gonfia il totale (2.524,9 mln = 99,4%). Qui:
---   - `aggiudicato_cig` = un importo per CIG distinto (5.851 CIG, 2.093,2 mln = 82,4%)
---   - `aggiudicato_senza_cig` = righe con CIG assente (141, 175,2 mln), tenute separate
+-- piu' CUP/interventi, 190 CIG con lo stesso importo) e righe senza CIG valido.
+-- Sommare le righe gonfia il totale (2.424,9 mln = 95,4%). Qui:
+--   - `aggiudicato_cig` = un importo per CIG distinto (6.777 CIG, 2.171,8 mln = 85,5%)
+--   - `aggiudicato_senza_cig` = righe con CIG assente o in notazione scientifica
+--     non valida (313: 178 assenti + 135 non validi, 212,3 mln), tenute separate
 --     perche' non riconciliabili con ANAC
 WITH p AS (
     SELECT cup, codice_locale_progetto, fin_pnrr

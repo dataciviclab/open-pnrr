@@ -40,13 +40,37 @@ PNRR_Gare NON è ridondante rispetto ad ANAC (master, 6,08M CIG):
 - Issue intake: #517
 - Dataset complementari: `pnrr_progetti` (candidate), `anac_appalti_master` (pubblicato)
 
-## Allineamento standard mart (2026-12-21)
+## Allineamento standard mart (2026-12-21, review PR #28)
 
-Verifica su run completo (`toolkit run`: raw → clean → mart) del 2026-12-21: clean
-318.759 righe, 20 colonne.
+Verifica su run `toolkit run` del 2026-12-21 dopo la review: clean 318.759 righe,
+21 colonne (aggiunta `cig_stato`).
 
-- `mart_submisura` — 188 righe, chiave `[codice_univoco_submisura]`; `n_gare` 318.759 e `tot_importo_aggiudicazione` 300,63 mld riconciliano col clean. Grano snapshot: submisura × misure (n_gare, n_cig, n_cup, importi, n_aggiudicate).
-- `mart_procedura` — 46 righe (45 procedure valorizzate + `NON DICHIARATA` per 618 righe con procedura NULL/vuota), chiave `[descrizione_procedura_aggiudicazione]`. La scheda DE sui dati clean esclude le righe NULL: al passaggio ai mart decidere se tenere `NON DICHIARATA` o filtrare.
-- `mart_serie_anno` — **nuovo** (serie per KPI/series): 25 anni (1998-2026), chiave `[anno]`, colonne `n_gare`, `n_cig`, `n_cup`, `tot_importo_complessivo`, `tot_importo_aggiudicazione`, `pct_aggiudicazione`. Costruito su `data_pubblicazione_cig`; **12.641 righe senza data restano in `mart_sintesi` ma non nella serie** (306.118 gare nella serie vs 318.759 totali). Anni pre-2018 molto radi (la pagina DE filtra dal 2018).
-- `mart_sintesi` — **nuovo** (KPI, riga singola, PK tecnica `n_gare`): 318.759 gare, 270.567 CIG distinti (27.676 righe senza CIG), 66.117 CUP, 503,53 mld importo complessivo, 300,63 mld aggiudicato, 59,70%; `min/max_data_pubblicazione` 1998-09-08 / 2026-11-12.
-- Regole: `required_columns`/`primary_key` esistenti + `not_null` su chiavi nuove e `min_rows` (`mart_serie_anno` 15, `mart_sintesi` 1). Test: `tests/test_mart_semantica.py`, `tests/test_clean_gare.py`.
+- **CIG**: `cig_stato` = `valido` (287.356 righe, 268.369 CIG distinti), `assente`
+  (27.676 righe, motivi per legge), `non_valido` (3.727 righe con CIG in notazione
+  scientifica, 2.198 stringhe distinte: `cig` è NULL, il valore resta tracciato qui).
+  Tra i CIG validi 6.015 compaiono su più righe CUP (max 90; 25.002 righe, 18.987 in
+  eccesso): 5.944 hanno importi identici e 71 almeno un importo diverso (si usa il MAX
+  per CIG). 1.500 CIG coprono più submisure e 1 CIG due procedure.
+- `mart_sintesi` — 1 riga, **senza PK** (deroga: riga singola, non usare una misura come
+  chiave). `n_gare` = CIG validi distinti (268.369), `n_cup` = 48.642 CUP distinti nelle
+  righe con CIG valido; 131,47 mld complessivo, 107,92 mld aggiudicato (82,09%),
+  date 1998-09-08 / 2026-11-12; righe clean 318.759 (287.356 con CIG, 27.676 assenti,
+  3.727 non valide).
+- `mart_serie_anno` — 23 anni (1998-2026), chiave `[anno]`, 268.317 gare (le 52 gare
+  valide senza data restano in `mart_sintesi`, fuori dalla serie), 131,5 / 107,9 mld;
+  `n_cup` = CUP distinti con CIG valido nell'anno (non additivo tra anni).
+- `mart_submisura` — 188 righe, chiave `[codice_univoco_submisura]`, importi deduplicati
+  per (submisura, CIG); 12 submisure hanno 0 gare valide. Somme: 270.129 gare, 153,8 /
+  126,6 mld — **non additive tra righe**: i CIG multi-submisura sono ripetuti.
+- `mart_procedura` — 46 righe, chiave `[descrizione_procedura_aggiudicazione]`, importi
+  deduplicati per (procedura, CIG); 9 procedure con 0 gare valide; 268.370 gare e 107,9
+  mld (1 CIG in due procedure, non additivo per quel caso).
+- `mart_assenza_cig` — **nuovo**, 29 righe, chiave `[cig_stato, codice_motivo_assenza_cig]`:
+  27.676 righe assenti (224,1 mld compl., 75,2 mld motivo `25` e 112,8 mld motivo `26`) e
+  3.727 non valide (25,6 mld).
+- **Cambi di contratto**: `n_gare` prima contava righe clean (318.759), ora i CIG validi
+  distinti; `n_cig` rimosso (coincide con `n_gare`); `n_cup` è sui CIG validi ed è non
+  additivo tra righe; le righe senza CIG valido escono dalle gare e stanno in
+  `mart_assenza_cig`. Clean: `cig` non contiene più i valori scientifici (NULL), nuovo
+  `cig_stato`. `mart_sintesi` senza PK tecnica. Test: `tests/test_mart_semantica.py`,
+  `tests/test_clean_gare.py`.

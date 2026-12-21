@@ -86,7 +86,7 @@ mart:
         min_rows: 5
       mart_sintesi:
         required_columns: [n_submisure, importo_totale]
-        primary_key: [n_submisure]
+        # tabella a riga singola: nessuna chiave naturale (deroga documentata in notes.md)
         not_null: [n_submisure, importo_totale]
         min_rows: 1
 
