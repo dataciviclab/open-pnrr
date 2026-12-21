@@ -1,8 +1,8 @@
 -- Mart: gare PNRR per anno di pubblicazione del CIG (serie)
 --
--- Grano: anno. Solo righe con `data_pubblicazione_cig` valorizzata: 12.102
--- righe della fonte non hanno la data e restano nel totale di `mart_sintesi`,
--- ma non in una serie temporale. Anni pre-2018 sono molto radi (pochi record
+-- Grano: anno. Solo righe con `data_pubblicazione_cig` valorizzata: 12.641
+-- righe del clean corrente non hanno la data e restano nel totale di
+-- `mart_sintesi`, ma non in una serie temporale. Anni pre-2018 sono molto radi (pochi record
 -- sparsi); la pagina DE filtra dal 2018, il mart mantiene il perimetro clean.
 SELECT
     EXTRACT(YEAR FROM data_pubblicazione_cig)::INTEGER AS anno,

@@ -3,7 +3,8 @@
 -- Grano: fonte. Le 14 voci corrispondono alle colonne `pagamento_*` del clean
 -- PIÙ `pagamento_pnrr`; la somma ricostruisce `pagamento_totale` a meno di
 -- pochi euro di arrotondamento per singola voce. La pagina DE precedente sommava
--- solo le voci "altre" e ometteva PNRR (101,9 mld su 114,6 mld).
+-- solo le voci "altre" e ometteva PNRR (13,77 mld su 138,03 mld; PNRR 124,26 mld,
+-- dati del run 2026-12-21).
 WITH somme AS (
     SELECT
         SUM(pagamento_pnrr) AS pnrr,
