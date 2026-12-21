@@ -76,18 +76,28 @@ mart:
       sql: "sql/mart_submisura.sql"
     - name: "mart_sintesi"
       sql: "sql/mart_sintesi.sql"
+    - name: "mart_composizione_fonte"
+      sql: "sql/mart_composizione_fonte.sql"
   required_tables:
     - mart_submisura
+    - mart_composizione_fonte
   validate:
     table_rules:
       mart_submisura:
         required_columns: [codice_univoco_submisura, descrizione_submisura, n_progetti, tot_finanziamento_pnrr, tot_pagamenti_pnrr, tasso_assorbimento_pnrr_pct]
         primary_key: [codice_univoco_submisura, descrizione_submisura]
+        not_null: [codice_univoco_submisura, descrizione_submisura, n_progetti]
         min_rows: 100
       mart_sintesi:
         required_columns: [tot_finanziamento, tot_finanziamento_pnrr, tot_pagamenti, tot_pagamenti_pnrr, tasso_assorbimento_pnrr_pct, n_progetti_con_pagamenti]
         primary_key: [n_progetti_con_pagamenti]
+        not_null: [tot_finanziamento, tot_finanziamento_pnrr, tot_pagamenti, tot_pagamenti_pnrr, n_progetti_con_pagamenti]
         min_rows: 1
+      mart_composizione_fonte:
+        required_columns: [fonte, importo_eur, quota_pct]
+        primary_key: [fonte]
+        not_null: [fonte, importo_eur, quota_pct]
+        min_rows: 10
 
 validation:
   fail_on_error: true

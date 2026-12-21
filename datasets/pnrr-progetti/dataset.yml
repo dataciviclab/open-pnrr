@@ -115,18 +115,37 @@ mart:
       sql: "sql/mart_missione.sql"
     - name: "mart_stato_avanzamento"
       sql: "sql/mart_stato_avanzamento.sql"
+    - name: "mart_composizione_fase_iter"
+      sql: "sql/mart_composizione_fase_iter.sql"
+    - name: "mart_sintesi"
+      sql: "sql/mart_sintesi.sql"
   required_tables:
     - mart_missione
+    - mart_composizione_fase_iter
+    - mart_sintesi
   validate:
     table_rules:
       mart_missione:
-        required_columns: [missione, descrizione_missione, n_progetti, tot_fin_pnrr, tot_fin_totale]
+        required_columns: [missione, descrizione_missione, componente, descrizione_componente, n_progetti, n_cup, tot_fin_pnrr, tot_fin_totale]
         primary_key: [missione, descrizione_missione, componente, descrizione_componente]
+        not_null: [missione, descrizione_missione, componente, descrizione_componente, n_progetti, n_cup]
         min_rows: 5
       mart_stato_avanzamento:
-        required_columns: [stato_avanzamento, n_progetti, tot_fin_pnrr, tot_fin_totale, pct_fin_pnrr]
+        required_columns: [stato_avanzamento, n_progetti, n_cup, tot_fin_pnrr, tot_fin_totale, pct_fin_pnrr]
         primary_key: [stato_avanzamento]
+        not_null: [stato_avanzamento, n_progetti, n_cup]
         min_rows: 3
+      mart_composizione_fase_iter:
+        required_columns: [fase_iter, n_progetti, n_cup, tot_fin_pnrr, tot_fin_totale, quota_pct]
+        primary_key: [fase_iter]
+        not_null: [fase_iter, n_progetti, n_cup, quota_pct]
+        min_rows: 10
+      mart_sintesi:
+        required_columns: [n_progetti, n_cup, tot_fin_pnrr, tot_fin_totale]
+        # tabella a riga singola: PK tecnica su n_progetti
+        primary_key: [n_progetti]
+        not_null: [n_progetti, n_cup, tot_fin_pnrr, tot_fin_totale]
+        min_rows: 1
 
 validation:
   fail_on_error: true

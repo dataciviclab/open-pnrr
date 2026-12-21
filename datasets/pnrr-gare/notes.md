@@ -38,3 +38,13 @@ PNRR_Gare NON è ridondante rispetto ad ANAC (master, 6,08M CIG):
 
 - Issue intake: #517
 - Dataset complementari: `pnrr_progetti` (candidate), `anac_appalti_master` (pubblicato)
+
+## Allineamento standard mart (2026-12-21)
+
+Verifica su clean locale (282.655 righe; `out/data/`), nessuna modifica a raw/clean.
+
+- `mart_submisura` — 182 righe, chiave `[codice_univoco_submisura]`; `n_gare` 282.655 e `tot_importo_aggiudicazione` 232,57 mld riconciliano col clean. Grano snapshot: submisura × misure (n_gare, n_cig, n_cup, importi, n_aggiudicate).
+- `mart_procedura` — 45 righe (44 procedure valorizzate + `NON DICHIARATA` per 616 righe con procedura NULL/vuota), chiave `[descrizione_procedura_aggiudicazione]`. La scheda DE sui dati clean esclude le righe NULL: al passaggio ai mart decidere se tenere `NON DICHIARATA` o filtrare.
+- `mart_serie_anno` — **nuovo** (serie per KPI/series): 24 anni (1998-2026), chiave `[anno]`, colonne `n_gare`, `n_cig`, `n_cup`, `tot_importo_complessivo`, `tot_importo_aggiudicazione`, `pct_aggiudicazione`. Costruito su `data_pubblicazione_cig`; **12.102 righe senza data restano in `mart_sintesi` ma non nella serie**. Anni pre-2018 molto radi (la pagina DE filtra dal 2018).
+- `mart_sintesi` — **nuovo** (KPI, riga singola, PK tecnica `n_gare`): 282.655 gare, 244.510 CIG distinti (25.250 righe senza CIG), 63.499 CUP, 384,04 mld importo complessivo, 232,57 mld aggiudicato, 60,56%; `min/max_data_pubblicazione` 1998-09-08 / 2026-06-11.
+- Regole: `required_columns`/`primary_key` esistenti + `not_null` su chiavi nuove e `min_rows` (`mart_serie_anno` 15, `mart_sintesi` 1). Test: `tests/test_mart_semantica.py`.
