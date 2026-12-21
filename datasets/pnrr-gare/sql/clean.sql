@@ -5,7 +5,7 @@ WITH parsed AS (
         normalize_string("Descrizione Procedura di Aggiudicazione") AS descrizione_procedura_aggiudicazione,
         normalize_string("CUP") AS cup,
         normalize_string("Codice Locale Progetto") AS codice_locale_progetto,
-        normalize_string("CIG") AS cig,
+        normalize_string("CIG") AS raw_cig,
         normalize_string("CIG Accordo Quadro") AS cig_accordo_quadro,
         normalize_string("Codice Procedura Utente") AS codice_procedura_utente,
         normalize_string("Modalità di Realizzazione") AS modalita_realizzazione,
@@ -30,7 +30,19 @@ SELECT
     descrizione_procedura_aggiudicazione,
     cup,
     codice_locale_progetto,
-    cig,
+    -- La fonte di dic 2026 contiene CIG in notazione scientifica (3.727 righe,
+    -- es. '9,17E+12'): sono corrotti, non recuperabili e fanno collidere CIG
+    -- diversi. Il valore non entra in `cig` (NULL) ma resta tracciato in
+    -- `cig_stato` per distinguerlo dall'assenza CIG per legge.
+    CASE
+        WHEN raw_cig IS NOT NULL AND REGEXP_MATCHES(raw_cig, '^[0-9A-Za-z]{8,10}$')
+            THEN raw_cig
+    END AS cig,
+    CASE
+        WHEN raw_cig IS NULL THEN 'assente'
+        WHEN REGEXP_MATCHES(raw_cig, '^[0-9A-Za-z]{8,10}$') THEN 'valido'
+        ELSE 'non_valido'
+    END AS cig_stato,
     cig_accordo_quadro,
     codice_procedura_utente,
     modalita_realizzazione,
