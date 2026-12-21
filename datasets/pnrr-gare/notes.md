@@ -50,7 +50,8 @@ Verifica su run `toolkit run` del 2026-12-21 dopo la review: clean 318.759 righe
   scientifica, 2.198 stringhe distinte: `cig` è NULL, il valore resta tracciato qui).
   Tra i CIG validi 6.015 compaiono su più righe CUP (max 90; 25.002 righe, 18.987 in
   eccesso): 5.944 hanno importi identici e 71 almeno un importo diverso (si usa il MAX
-  per CIG). 1.500 CIG coprono più submisure e 1 CIG due procedure.
+  per CIG, vedi sotto). 1.500 CIG coprono più submisure e 1 CIG due procedure. 3 CIG
+  validi hanno 9 cifre (es. `477146953`): la regex 8-10 alfanumerici li accetta.
 - `mart_sintesi` — 1 riga, **senza PK** (deroga: riga singola, non usare una misura come
   chiave). `n_gare` = CIG validi distinti (268.369), `n_cup` = 48.642 CUP distinti nelle
   righe con CIG valido; 131,47 mld complessivo, 107,92 mld aggiudicato (82,09%),
@@ -62,6 +63,8 @@ Verifica su run `toolkit run` del 2026-12-21 dopo la review: clean 318.759 righe
 - `mart_submisura` — 188 righe, chiave `[codice_univoco_submisura]`, importi deduplicati
   per (submisura, CIG); 12 submisure hanno 0 gare valide. Somme: 270.129 gare, 153,8 /
   126,6 mld — **non additive tra righe**: i CIG multi-submisura sono ripetuti.
+  Nota: `ROUND(SUM(...))` su double può variare di ~1 € su 2 righe tra run identici
+  (arrotondamento in virgola mobile, non un dato diverso).
 - `mart_procedura` — 46 righe, chiave `[descrizione_procedura_aggiudicazione]`, importi
   deduplicati per (procedura, CIG); 9 procedure con 0 gare valide; 268.370 gare e 107,9
   mld (1 CIG in due procedure, non additivo per quel caso).
@@ -74,3 +77,28 @@ Verifica su run `toolkit run` del 2026-12-21 dopo la review: clean 318.759 righe
   `mart_assenza_cig`. Clean: `cig` non contiene più i valori scientifici (NULL), nuovo
   `cig_stato`. `mart_sintesi` senza PK tecnica. Test: `tests/test_mart_semantica.py`,
   `tests/test_clean_gare.py`.
+
+### Scelta MAX sui 71 CIG con importi discordanti
+
+Fatti verificati sul dump 21/12/2026:
+- 71 CIG validi hanno importi discordanti tra righe: 2 sul complessivo, 70
+  sull'aggiudicazione, 1 su entrambi.
+- 68 dei 70 discordanti sull'aggiudicazione hanno lo stesso valore positivo su tutte
+  le righe positive e 0 sulle altre: 147 righe a 0, di cui 138 senza data di
+  aggiudicazione e 9 con data.
+- Effetto nazionale MAX vs MIN: aggiudicato 107,92 vs 104,76 mld (+3,16 mld, +2,9%
+  rispetto al valore MAX); complessivo 131,47 mld in entrambi (differenza 36.201 €,
+  ~0,036 mln).
+- Sommare le righe dei soli 71 CIG darebbe 30,86 mld contro 3,16 mld con MAX:
+  +27,7 mld.
+- Eccezioni: `B3BBB8CD75` (5 righe, complessivo costante 13.505.619,89 €, aggiudicazione
+  3.099.051,92 € ×3 e 5.641.384,16 € ×2), `B406B46928` (2 righe, 53.926,56 € e
+  17.975,52 € sia complessivo sia aggiudicazione), `B759DA22F0` (complessivo 2.155 €
+  vs 1.905 €). MAX−MIN sulle eccezioni: ~2,58 mln (2,54 mln `B3BBB8CD75`, 0,036 mln
+  `B406B46928`, 250 € `B759DA22F0`).
+
+Interpretazioni **non confermate** da metadati ufficiali della fonte (non reperiti):
+"riga a 0 = importo non valorizzato" e "importo per CUP = copia dell'importo del CIG,
+non quota". La scelta MAX è una convenzione operativa: per i 68 casi con positivo
+identico evita di moltiplicare l'importo per il numero di righe; per le eccezioni
+prende il valore maggiore.

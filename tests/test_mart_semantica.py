@@ -352,21 +352,23 @@ INDICATORI_COLUMNS = [
 
 @pytest.mark.contract
 def test_mart_per_submisura_conteggi_e_target_senza_ponderazione_mista() -> None:
-    """Niente SUM/pct fra indicatori con unità diverse: solo conteggi e quota."""
+    """Niente SUM/pct fra indicatori con unità diverse; unità %/km escluse dalla quota."""
     rows = run_mart(
         INDICATORI_TARGET / "mart_per_submisura.sql",
         columns=INDICATORI_COLUMNS,
         values=(
             "('SUB1','Sub','Ind 1','12.0','Numero','I1','CUP1',100,100),"
             "('SUB1','Sub','Ind 2','12.0','Numero','I2','CUP2',0,1000),"
-            "('SUB1','Sub','Ind 3','27.0','Giorni','I3','CUP3',50,0)"
+            "('SUB1','Sub','Ind 3','27.0','Giorni','I3','CUP3',50,0),"
+            "('SUB1','Sub','Ind 4','13.0','%','I4','CUP4',100,100),"
+            "('SUB1','Sub','Ind 5','24.0','Metri cubi/KM/gg','I5','CUP5',50,100)"
         ),
     )
     assert len(rows) == 1
     row = rows[0]
-    assert row["n_righe"] == 3
-    assert row["n_indicatori"] == 3
-    assert row["n_cup"] == 3
+    assert row["n_righe"] == 5
+    assert row["n_indicatori"] == 5
+    assert row["n_cup"] == 5
     assert row["n_indicatori_valutabili"] == 2
     assert row["n_indicatori_target_raggiunto"] == 1
     assert row["quota_indicatori_target_raggiunto_pct"] == pytest.approx(50.0)
@@ -383,11 +385,13 @@ def test_mart_per_indicatore_pct_ponderata_e_unita() -> None:
         values=(
             "('SUB1','Sub','Ind 1','12.0','Numero','I1','CUP1',100,100),"
             "('SUB1','Sub','Ind 1','12.0','Numero','I1','CUP2',0,1000),"
-            "('SUB1','Sub','Ind 2','27.0','Giorni','I2','CUP3',50,0)"
+            "('SUB1','Sub','Ind 2','27.0','Giorni','I2','CUP3',50,0),"
+            "('SUB1','Sub','Ind 3','13.0','%','I3','CUP4',100,100),"
+            "('SUB1','Sub','Ind 4','24.0','Metri cubi/KM/gg','I4','CUP5',50,100)"
         ),
     )
     by_ind = {row["codice_indicatore"]: row for row in rows}
-    assert set(by_ind) == {"I1", "I2"}
+    assert set(by_ind) == {"I1", "I2", "I3", "I4"}
     i1 = by_ind["I1"]
     assert i1["unita_misura"] == "12.0"
     assert i1["n_righe"] == 2
@@ -399,6 +403,10 @@ def test_mart_per_indicatore_pct_ponderata_e_unita() -> None:
     i2 = by_ind["I2"]
     assert i2["pct_realizzazione"] is None
     assert i2["target_raggiunto"] is None
+    # unità % e per-chilometro: non valutabili anche con programmato > 0
+    for code in ("I3", "I4"):
+        assert by_ind[code]["pct_realizzazione"] is None
+        assert by_ind[code]["target_raggiunto"] is None
 
 
 @pytest.mark.contract

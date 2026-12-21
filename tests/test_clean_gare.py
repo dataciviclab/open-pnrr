@@ -2,16 +2,17 @@
 
 from __future__ import annotations
 
+import importlib.util
 from pathlib import Path
 
 import duckdb
 import pytest
 
-import toolkit
-
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CLEAN_SQL = REPO_ROOT / "datasets" / "pnrr-gare" / "sql" / "clean.sql"
-MACROS = Path(toolkit.__file__).parent / "sql" / "macros.sql"
+_toolkit_spec = importlib.util.find_spec("toolkit")
+assert _toolkit_spec is not None and _toolkit_spec.origin is not None
+MACROS = Path(_toolkit_spec.origin).parent / "sql" / "macros.sql"
 
 
 @pytest.mark.regression

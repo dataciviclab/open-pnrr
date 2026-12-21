@@ -4,7 +4,14 @@
 -- misura nel clean corrente (verificato: 0 indicatori con più unità), quindi
 -- la somma dei valori e la percentuale ponderata realiz./programm. sono
 -- valide dentro l'indicatore; non vanno sommate tra indicatori con unità
--- diverse. `target_raggiunto` è NULL se il programmato è 0 (3 indicatori).
+-- diverse.
+--
+-- Unità non additive: per gli indicatori con unità percentuale ('%') o
+-- per-chilometro (es. 'Metri cubi/KM/gg', caso T0028 perdite idriche lineari)
+-- il rapporto e il confronto col target non sono valutabili (grandezza
+-- intensiva / direzione non dichiarata dalla fonte): pct_realizzazione e
+-- target_raggiunto restano NULL. Restano comunque esposti i totali di riga.
+-- `target_raggiunto` è NULL anche quando il programmato è 0.
 WITH indicatori AS (
     SELECT
         codice_univoco_submisura,
@@ -19,6 +26,18 @@ WITH indicatori AS (
         SUM(valore_programmato) AS valore_programmato
     FROM clean_input
     GROUP BY codice_univoco_submisura, codice_indicatore
+),
+classificati AS (
+    SELECT
+        *,
+        NOT (
+            TRIM(COALESCE(descrizione_unita_misura, '')) = '%'
+            OR REGEXP_MATCHES(
+                UPPER(TRIM(COALESCE(descrizione_unita_misura, ''))),
+                '(^|/)KM(/|$)'
+            )
+        ) AS unita_valutabile
+    FROM indicatori
 )
 SELECT
     codice_univoco_submisura,
@@ -31,12 +50,15 @@ SELECT
     n_cup,
     ROUND(COALESCE(valore_realizzato, 0)) AS tot_valore_realizzato,
     ROUND(COALESCE(valore_programmato, 0)) AS tot_valore_programmato,
-    ROUND(
-        valore_realizzato / NULLIF(valore_programmato, 0) * 100,
-        2
-    ) AS pct_realizzazione,
     CASE
-        WHEN valore_programmato > 0 THEN valore_realizzato >= valore_programmato
+        WHEN unita_valutabile THEN ROUND(
+            valore_realizzato / NULLIF(valore_programmato, 0) * 100,
+            2
+        )
+    END AS pct_realizzazione,
+    CASE
+        WHEN unita_valutabile AND valore_programmato > 0
+            THEN valore_realizzato >= valore_programmato
     END AS target_raggiunto
-FROM indicatori
+FROM classificati
 ORDER BY codice_univoco_submisura, codice_indicatore
