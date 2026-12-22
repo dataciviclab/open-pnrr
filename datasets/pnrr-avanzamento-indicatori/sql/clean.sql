@@ -14,13 +14,13 @@ SELECT
     CAST("Codice Indicatore" AS VARCHAR) AS codice_indicatore,
     CAST("Descrizione Indicatore" AS VARCHAR) AS descrizione_indicatore,
     CAST("Unità di misura" AS VARCHAR) AS unita_misura,
-    CAST("Anno" AS INTEGER) AS anno,
+    cast_int("Anno") AS anno,
     CAST("Semestre" AS VARCHAR) AS semestre,
-    CAST("Valore indicatore" AS DOUBLE) AS valore_indicatore,
+    cast_double("Valore indicatore") AS valore_indicatore,
     CAST("Valore stimato" AS VARCHAR) AS valore_stimato,
     CAST("Valore non disponibile" AS VARCHAR) AS valore_non_disponibile,
     TRY_STRPTIME(CAST("Data di estrazione" AS VARCHAR), '%d/%m/%Y') AS data_estrazione,
-    CAST({year} AS INTEGER) AS anno_estrazione
+    cast_int({year}) AS anno_estrazione
 FROM raw_input
-WHERE TRIM("Codice Indicatore") != ''
-  AND TRIM("Missione") != ''
+WHERE normalize_string("Codice Indicatore") IS NOT NULL
+  AND normalize_string("Missione") IS NOT NULL
