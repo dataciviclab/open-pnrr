@@ -19,7 +19,7 @@ WITH parsed AS (
         normalize_string("Descrizione Motivo Assenza CIG") AS descrizione_motivo_assenza_cig,
         TRY_STRPTIME(normalize_string("Data Aggiudicazione Definitiva"), '%d/%m/%Y') AS raw_agg_date,
         TRY_STRPTIME(normalize_string("Data di Estrazione"), '%d/%m/%Y') AS raw_estrazione_date,
-        CAST({year} AS INTEGER) AS anno_estrazione
+        cast_int({year}) AS anno_estrazione
     FROM raw_input
     -- La fonte aggiornata (dic 2026) termina con una riga malformata senza CUP.
     WHERE normalize_string("CUP") IS NOT NULL
@@ -58,14 +58,14 @@ SELECT
         WHEN raw_importo_complessivo IS NULL THEN NULL
         WHEN raw_importo_complessivo LIKE '%,%' THEN normalize_italian_number(raw_importo_complessivo)
         WHEN REGEXP_MATCHES(raw_importo_complessivo, '^[0-9]+\.[0-9]{1,2}$')
-            THEN TRY_CAST(raw_importo_complessivo AS DOUBLE)
+            THEN cast_double(raw_importo_complessivo)
         ELSE normalize_italian_number(raw_importo_complessivo)
     END AS importo_complessivo_gara,
     CASE
         WHEN raw_importo_aggiudicazione IS NULL THEN NULL
         WHEN raw_importo_aggiudicazione LIKE '%,%' THEN normalize_italian_number(raw_importo_aggiudicazione)
         WHEN REGEXP_MATCHES(raw_importo_aggiudicazione, '^[0-9]+\.[0-9]{1,2}$')
-            THEN TRY_CAST(raw_importo_aggiudicazione AS DOUBLE)
+            THEN cast_double(raw_importo_aggiudicazione)
         ELSE normalize_italian_number(raw_importo_aggiudicazione)
     END AS importo_aggiudicazione,
     -- Refusi di anno nella fonte (es. 0202, 0024, 1969-12-31): fuori dal
