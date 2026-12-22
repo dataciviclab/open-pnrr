@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-pnrr",
   "source_repo": "dataciviclab/open-pnrr",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "gcs": {
     "clean": "year",
     "prefix": "open-pnrr/"
@@ -270,7 +270,7 @@
         "pnrr_avanzamento_indicatori__mart_per_submisura"
       ],
       "last_run": {
-        "at": "2026-12-21T16:56:05.802105+00:00",
+        "at": "2026-12-22T14:55:02.687866+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -413,7 +413,7 @@
         "pnrr_gare__mart_assenza_cig"
       ],
       "last_run": {
-        "at": "2026-12-21T16:56:09.359012+00:00",
+        "at": "2026-12-22T14:55:07.825018+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -526,7 +526,7 @@
         "pnrr_indicatori_target__mart_per_indicatore"
       ],
       "last_run": {
-        "at": "2026-12-21T16:56:19.546968+00:00",
+        "at": "2026-12-22T14:55:22.353647+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -675,7 +675,7 @@
         "pnrr_pagamenti__mart_composizione_fonte"
       ],
       "last_run": {
-        "at": "2026-12-21T16:56:29.292189+00:00",
+        "at": "2026-12-22T14:55:34.456567+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1029,7 +1029,7 @@
         "pnrr_progetti__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-21T16:56:43.709617+00:00",
+        "at": "2026-12-22T14:55:49.779619+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
