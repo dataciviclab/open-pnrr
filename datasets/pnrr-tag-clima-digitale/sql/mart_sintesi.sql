@@ -1,7 +1,7 @@
 -- Mart: sintesi TAG clima/digitale (riga singola, per KPI)
--- `n_submisure` = codici submisura distinti (304); `n_righe` = righe della
--- fonte (375, con 7 gruppi di dimensioni ripetute e importi diversi che
--- concorrono allo stesso totale). I totali sono la somma di tutte le righe.
+-- `n_submisure` = codici submisura distinti; `n_righe` = righe della fonte
+-- (anche gruppi di dimensioni ripetute con importi diversi concorrono allo
+-- stesso totale). I totali sono la somma di tutte le righe.
 SELECT
     COUNT(DISTINCT codice_univoco_submisura) AS n_submisure,
     COUNT(*) AS n_righe,

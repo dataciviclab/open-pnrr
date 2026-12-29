@@ -1,26 +1,26 @@
 with base as (
     SELECT
-        CAST("Descrizione Misura" AS VARCHAR) AS descrizione_misura,
-        CAST("ID Submisura" AS VARCHAR) AS id_submisura,
-        CAST("Codice CID" AS VARCHAR) AS codice_cid,
-        CAST("Codice Univoco Submisura" AS VARCHAR) AS codice_univoco_submisura,
-        CAST("Descrizione Submisura" AS VARCHAR) AS descrizione_submisura,
-        CAST("Tipo Intervento" AS VARCHAR) AS tipo_intervento,
-        CAST("Investimento/ Riforma" AS VARCHAR) AS investimento_riforma,
-        CAST("Sovvenzione/Prestito" AS VARCHAR) AS sovvenzione_prestito,
-        CAST("Amministrazione Titolare" AS VARCHAR) AS amministrazione_titolare,
-        CAST("Importo Campo di intervento relativo alla submisura" AS DOUBLE) AS importo_campo_intervento,
-        CAST("Campo di intervento Clima" AS VARCHAR) AS campo_intervento_clima,
-        CAST("Coefficiente TAG Clima" AS VARCHAR) AS coeff_clima,
-        CAST("Campo di intervento Digital" AS VARCHAR) AS campo_intervento_digitale,
-        CAST("Coefficiente TAG Digitale" AS VARCHAR) AS coeff_digitale,
-        CAST("Importo Contribuzione al Clima" AS DOUBLE) AS importo_clima,
-        CAST("Importo Contribuzione al Digitale" AS DOUBLE) AS importo_digitale
+        normalize_string("Descrizione Misura") AS descrizione_misura,
+        normalize_string("ID Submisura") AS id_submisura,
+        normalize_string("Codice CID") AS codice_cid,
+        normalize_string("Codice Univoco Submisura") AS codice_univoco_submisura,
+        normalize_string("Descrizione Submisura") AS descrizione_submisura,
+        normalize_string("Tipo Intervento") AS tipo_intervento,
+        normalize_string("Investimento/ Riforma") AS investimento_riforma,
+        normalize_string("Sovvenzione/Prestito") AS sovvenzione_prestito,
+        normalize_string("Amministrazione Titolare") AS amministrazione_titolare,
+        normalize_italian_number("Importo Campo di intervento relativo alla submisura") AS importo_campo_intervento,
+        normalize_string("Campo di intervento Clima") AS campo_intervento_clima,
+        normalize_string("Coefficiente TAG Clima") AS coeff_clima,
+        normalize_string("Campo di intervento Digital") AS campo_intervento_digitale,
+        normalize_string("Coefficiente TAG Digitale") AS coeff_digitale,
+        normalize_italian_number("Importo Contribuzione al Clima") AS importo_clima,
+        normalize_italian_number("Importo Contribuzione al Digitale") AS importo_digitale
     FROM raw_input
 )
--- La stessa submisura compare più volte con importi diversi (7 gruppi, 17 righe):
--- `occorrenza` è un identificativo tecnico di riga, non un ranking, e preserva
--- tutte le righe della fonte.
+-- La stessa combinazione di dimensioni può comparire più volte con importi
+-- diversi: `occorrenza` è un identificativo tecnico di riga, non un ranking,
+-- e preserva tutte le righe della fonte.
 SELECT *,
     ROW_NUMBER() OVER (
         PARTITION BY descrizione_misura, id_submisura, codice_cid,

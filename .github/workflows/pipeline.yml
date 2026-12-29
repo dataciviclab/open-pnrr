@@ -31,6 +31,7 @@ jobs:
       # accettano il fallback wget diretto del toolkit. Non passiamo il proxy:
       # se il proxy è irraggiungibile il fallback requests/curl resta in
       # timeout per 300s per file (vedi run 50629244362).
+      archive-raw-runs: "true"
     permissions:
       contents: write
       pull-requests: write
