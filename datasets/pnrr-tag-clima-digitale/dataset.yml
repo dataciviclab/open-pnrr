@@ -37,7 +37,7 @@ clean:
     delim: ";"
     encoding: "utf-8"
     header: true
-    decimal: ","
+    all_varchar: true
     sample_size: -1
   required_columns:
     - descrizione_misura
