@@ -18,7 +18,7 @@ on:
 jobs:
   pipeline:
     if: github.event.pull_request.merged == true || github.event_name != 'pull_request'
-    uses: dataciviclab/.github/.github/workflows/pipeline-reusable.yml@main
+    uses: dataciviclab/.github/.github/workflows/pipeline-reusable.yml@feat/sync-gcs-raw-runs
     with:
       repo-slug: "open-pnrr"
       run-command: "make run-all"
@@ -27,6 +27,7 @@ jobs:
       detect-paths: "datasets compose"
       run-batch-command: "make run-batch"
       datasets: ${{ inputs.datasets }}
+      archive-raw-runs: "true"
       # Le fonti Italia Domani (AEM/Akamai) rispondono 403 a requests ma
       # accettano il fallback wget diretto del toolkit. Non passiamo il proxy:
       # se il proxy è irraggiungibile il fallback requests/curl resta in
