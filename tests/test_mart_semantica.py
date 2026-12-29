@@ -410,6 +410,35 @@ def test_mart_per_indicatore_pct_ponderata_e_unita() -> None:
 
 
 @pytest.mark.contract
+def test_mart_per_submisura_aggrega_descrizioni_multiple_per_codice() -> None:
+    """Stesso codice con descrizioni diverse: una riga, conteggi sommati, MAX descrizione."""
+    rows = run_mart(
+        AVANZAMENTO / "mart_per_submisura.sql",
+        columns=[
+            "codice_univoco_submisura",
+            "descrizione_submisura",
+            "codice_indicatore",
+            "valore_indicatore",
+            "valore_non_disponibile",
+        ],
+        values=(
+            "('SUB1','Descrizione B','IND1',1.0,'No'),"
+            "('SUB1','Descrizione A','IND1',0.0,'No'),"
+            "('SUB1','Descrizione B','IND2',NULL,'Sì'),"
+            "('SUB2','Unica','IND1',2.0,'No')"
+        ),
+    )
+    by_sub = {row["codice_univoco_submisura"]: row for row in rows}
+    assert len(rows) == 2
+    assert by_sub["SUB1"]["descrizione_submisura"] == "Descrizione B"
+    assert by_sub["SUB1"]["n_osservazioni"] == 3
+    assert by_sub["SUB1"]["n_indicatori"] == 2
+    assert by_sub["SUB1"]["n_con_valore"] == 1
+    assert by_sub["SUB1"]["n_non_disponibile"] == 1
+    assert by_sub["SUB2"]["n_osservazioni"] == 1
+
+
+@pytest.mark.contract
 def test_mart_sintesi_tag_clima_digitale_conta_submisure_distinte() -> None:
     """Due righe della stessa submisura: n_submisure=1, n_righe=2, somme su righe."""
     rows = run_mart(

@@ -37,17 +37,17 @@ Monitora gli indicatori comuni europei del PNRR:
 
 ## Chiave clean
 
-- Chiave naturale: `[codice_univoco_submisura, codice_indicatore, anno, semestre]`, verificata unica su 6.030 righe (0 duplicati, 0 NULL sulla chiave).
+- Chiave naturale: `[codice_univoco_submisura, codice_indicatore, anno, semestre]`, verificata unica su 6.720 righe (0 duplicati, 0 NULL sulla chiave).
 
 
-## Allineamento standard mart (2026-12-21)
+## Allineamento standard mart (aggiornato al run 2026-12-29)
 
-Verifica su run completo (`toolkit run`) del 2026-12-21: clean 6.030 righe
-(da 6.263 raw, 233 righe vuote), 7 missioni, 47 indicatori distinti, 150
-submisure, anni 2021-2025, 2 semestri. Nessun NULL su chiave/anno/semestre/
-valore.
+Verifica su raw/clean del 2026-12-27 e mart rigenerati: clean 6.720 righe,
+7 missioni, 151 submisure, anni 2021-2026, 2 semestri. Nessun NULL/duplicato
+sulla chiave `[codice_univoco_submisura, codice_indicatore, anno, semestre]`.
 
-- `mart_per_missione` — 7 righe, chiave `[missione]`: aggiunti `n_osservazioni` (`COUNT(*)`) e fix `n_non_disponibile` case-insensitive: nella fonte il flag è `sì` minuscolo (220 righe) e `No` (5.810), prima il confronto con `Sì` dava sempre 0. Somme: 6.030 osservazioni, 2.374 con valore >0, 220 non disponibili, 159 indicatori per missione (un codice può comparire in più missioni).
-- `mart_per_submisura` — 150 righe, chiave `[codice_univoco_submisura]`: aggiunti `n_osservazioni` e `n_non_disponibile` con lo stesso fix; somme 6.030 / 220 / 2.374.
+- `mart_per_missione` — 7 righe, chiave `[missione]`: `n_non_disponibile` case-insensitive; somme: 6.720 osservazioni, 2.833 con valore >0, 217 non disponibili, 159 indicatori per missione (un codice può comparire in più missioni).
+- `mart_per_submisura` — 151 righe, chiave `[codice_univoco_submisura]`: la fonte dicembre 2026 contiene 16 codici con due descrizioni diverse (varianti/refusi); il mart raggruppa per solo codice e usa `MAX(descrizione_submisura)` come descrizione deterministica, così la chiave resta unica e i conteggi non si spezzano. Somme: 6.720 / 2.833 / 217.
+- Il run del 2026-12-21 (fonte precedente) aveva 6.030 righe e 150 submisure: i valori sono cambiati per aggiornamento della fonte.
 - `n_indicatori` è distinto; `n_con_valore`, `n_non_disponibile` e `pct_realizzazione` contano osservazioni (indicatore × anno × semestre): `pct_realizzazione` è la quota di osservazioni con valore >0, non una percentuale economica di avanzamento.
 - Regole: `required_columns` estese, `not_null` su chiave/descrizione/conteggi, `min_rows` invariati. Test: `tests/test_mart_semantica.py`.
