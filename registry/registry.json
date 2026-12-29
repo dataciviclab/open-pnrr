@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-pnrr",
   "source_repo": "dataciviclab/open-pnrr",
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-29",
   "gcs": {
     "clean": "year",
     "prefix": "open-pnrr/"
@@ -1150,7 +1150,7 @@
         "pnrr_quadro_finanziario__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-21T16:57:06.646571+00:00",
+        "at": "2026-12-29T14:22:37.792678+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
