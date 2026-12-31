@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-pnrr",
   "source_repo": "dataciviclab/open-pnrr",
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-31",
   "gcs": {
     "clean": "year",
     "prefix": "open-pnrr/"
@@ -270,7 +270,7 @@
         "pnrr_avanzamento_indicatori__mart_per_submisura"
       ],
       "last_run": {
-        "at": "2026-12-29T18:51:29.270582+00:00",
+        "at": "2026-12-31T13:58:50.747671+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -410,10 +410,11 @@
         "pnrr_gare__mart_procedura",
         "pnrr_gare__mart_serie_anno",
         "pnrr_gare__mart_sintesi",
-        "pnrr_gare__mart_assenza_cig"
+        "pnrr_gare__mart_assenza_cig",
+        "pnrr_gare__mart_top_gare"
       ],
       "last_run": {
-        "at": "2026-12-29T18:51:35.046518+00:00",
+        "at": "2026-12-31T13:58:55.954555+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -526,7 +527,7 @@
         "pnrr_indicatori_target__mart_per_indicatore"
       ],
       "last_run": {
-        "at": "2026-12-29T18:52:17.017321+00:00",
+        "at": "2026-12-31T13:59:12.881126+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -672,10 +673,11 @@
       "mart_refs": [
         "pnrr_pagamenti__mart_submisura",
         "pnrr_pagamenti__mart_sintesi",
-        "pnrr_pagamenti__mart_composizione_fonte"
+        "pnrr_pagamenti__mart_composizione_fonte",
+        "pnrr_pagamenti__mart_pagamenti_cup"
       ],
       "last_run": {
-        "at": "2026-12-29T18:52:30.537288+00:00",
+        "at": "2026-12-31T13:59:27.327748+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1026,10 +1028,13 @@
         "pnrr_progetti__mart_missione",
         "pnrr_progetti__mart_stato_avanzamento",
         "pnrr_progetti__mart_composizione_fase_iter",
-        "pnrr_progetti__mart_sintesi"
+        "pnrr_progetti__mart_sintesi",
+        "pnrr_progetti__mart_missione_sintesi",
+        "pnrr_progetti__mart_stato_missione",
+        "pnrr_progetti__mart_scadenze"
       ],
       "last_run": {
-        "at": "2026-12-29T18:52:47.792454+00:00",
+        "at": "2026-12-31T13:59:47.054275+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1150,7 +1155,7 @@
         "pnrr_quadro_finanziario__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-29T18:53:21.452808+00:00",
+        "at": "2026-12-31T14:00:23.693766+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1402,6 +1407,16 @@
       ]
     },
     {
+      "slug": "pnrr_gare__mart_top_gare",
+      "dataset": "pnrr_gare",
+      "table": "mart_top_gare",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "rank"
+      ]
+    },
+    {
       "slug": "pnrr_indicatori_target__mart_avanzamento",
       "dataset": "pnrr_indicatori_target",
       "table": "mart_avanzamento",
@@ -1440,6 +1455,18 @@
       "year": 2026,
       "primary_key": [
         "fonte"
+      ]
+    },
+    {
+      "slug": "pnrr_pagamenti__mart_pagamenti_cup",
+      "dataset": "pnrr_pagamenti",
+      "table": "mart_pagamenti_cup",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "cup",
+        "codice_locale_progetto",
+        "codice_univoco_submisura"
       ]
     },
     {
@@ -1484,6 +1511,29 @@
       ]
     },
     {
+      "slug": "pnrr_progetti__mart_missione_sintesi",
+      "dataset": "pnrr_progetti",
+      "table": "mart_missione_sintesi",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "missione",
+        "descrizione_missione"
+      ]
+    },
+    {
+      "slug": "pnrr_progetti__mart_scadenze",
+      "dataset": "pnrr_progetti",
+      "table": "mart_scadenze",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "cup",
+        "codice_locale_progetto",
+        "codice_procedura_attivazione"
+      ]
+    },
+    {
       "slug": "pnrr_progetti__mart_sintesi",
       "dataset": "pnrr_progetti",
       "table": "mart_sintesi",
@@ -1497,6 +1547,18 @@
       "layout": "year",
       "year": 2026,
       "primary_key": [
+        "stato_avanzamento"
+      ]
+    },
+    {
+      "slug": "pnrr_progetti__mart_stato_missione",
+      "dataset": "pnrr_progetti",
+      "table": "mart_stato_missione",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "missione",
+        "descrizione_missione",
         "stato_avanzamento"
       ]
     },
