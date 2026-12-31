@@ -36,5 +36,6 @@ SELECT
     (SELECT COUNT(*) FROM clean_input) AS n_righe_clean,
     (SELECT COUNT(*) FROM clean_input WHERE cig_stato = 'valido') AS n_righe_con_cig,
     (SELECT COUNT(*) FROM clean_input WHERE cig_stato = 'assente') AS n_righe_senza_cig,
-    (SELECT COUNT(*) FROM clean_input WHERE cig_stato = 'non_valido') AS n_righe_cig_non_valido
+    (SELECT COUNT(*) FROM clean_input WHERE cig_stato = 'non_valido') AS n_righe_cig_non_valido,
+    (SELECT COUNT(DISTINCT cig) FROM clean_input WHERE cig_stato = 'valido' AND data_aggiudicazione_definitiva IS NOT NULL) AS n_aggiudicate
 FROM gare

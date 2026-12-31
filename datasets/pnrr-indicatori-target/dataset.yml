@@ -72,6 +72,7 @@ mart:
       sql: "sql/mart_per_indicatore.sql"
   required_tables:
     - mart_avanzamento
+    - mart_per_submisura
     - mart_per_indicatore
   validate:
     table_rules:

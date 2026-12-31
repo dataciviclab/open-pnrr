@@ -119,14 +119,24 @@ mart:
       sql: "sql/mart_composizione_fase_iter.sql"
     - name: "mart_sintesi"
       sql: "sql/mart_sintesi.sql"
+    - name: "mart_missione_sintesi"
+      sql: "sql/mart_missione_sintesi.sql"
+    - name: "mart_stato_missione"
+      sql: "sql/mart_stato_missione.sql"
+    - name: "mart_scadenze"
+      sql: "sql/mart_scadenze.sql"
   required_tables:
     - mart_missione
+    - mart_missione_sintesi
+    - mart_stato_avanzamento
+    - mart_stato_missione
     - mart_composizione_fase_iter
     - mart_sintesi
+    - mart_scadenze
   validate:
     table_rules:
       mart_missione:
-        required_columns: [missione, descrizione_missione, componente, descrizione_componente, n_progetti, n_cup, tot_fin_pnrr, tot_fin_totale]
+        required_columns: [missione, descrizione_missione, componente, descrizione_componente, n_progetti, n_cup, tot_fin_pnrr, tot_fin_totale, n_conclusi]
         primary_key: [missione, descrizione_missione, componente, descrizione_componente]
         not_null: [missione, descrizione_missione, componente, descrizione_componente, n_progetti, n_cup]
         min_rows: 5
@@ -145,6 +155,21 @@ mart:
         # tabella a riga singola: nessuna chiave naturale (deroga documentata in notes.md)
         not_null: [n_progetti, n_cup, tot_fin_pnrr, tot_fin_totale]
         min_rows: 1
+      mart_missione_sintesi:
+        required_columns: [missione, descrizione_missione, n_progetti, n_cup, tot_fin_pnrr, tot_fin_totale, n_soggetti_attuatori]
+        primary_key: [missione, descrizione_missione]
+        not_null: [missione, descrizione_missione, n_progetti, n_cup]
+        min_rows: 5
+      mart_stato_missione:
+        required_columns: [missione, descrizione_missione, stato_avanzamento, n_progetti, n_cup, tot_fin_pnrr, tot_fin_totale]
+        primary_key: [missione, descrizione_missione, stato_avanzamento]
+        not_null: [missione, descrizione_missione, stato_avanzamento, n_progetti]
+        min_rows: 5
+      mart_scadenze:
+        required_columns: [cup, codice_locale_progetto, codice_procedura_attivazione, titolo_progetto, missione, descrizione_missione, stato_avanzamento, data_fine_prevista, data_fine_effettiva, fin_pnrr, fin_totale, soggetto_attuatore]
+        primary_key: [cup, codice_locale_progetto, codice_procedura_attivazione]
+        not_null: [cup, data_fine_prevista]
+        min_rows: 100000
 
 validation:
   fail_on_error: true

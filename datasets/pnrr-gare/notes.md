@@ -102,3 +102,10 @@ Interpretazioni **non confermate** da metadati ufficiali della fonte (non reperi
 non quota". La scelta MAX è una convenzione operativa: per i 68 casi con positivo
 identico evita di moltiplicare l'importo per il numero di righe; per le eccezioni
 prende il valore maggiore.
+
+## Dashboard MART-first (2026-12-31)
+
+- `mart_sintesi` aggiunge `n_aggiudicate` (CIG validi distinti con `data_aggiudicazione_definitiva`).
+- Nuovo `mart_top_gare` (top 20 CIG validi per importo, deduplicati per CIG).
+- `required_tables` allineato a tutte le tabelle dichiarate (aggiunto `mart_procedura`).
+- Le pagine 01 e 04 leggono i MART: `n_gare` = CIG validi distinti, importi deduplicati per CIG, righe senza CIG valido fuori dalle gare (`mart_assenza_cig`). Rispetto alla vecchia dashboard su clean, i numeri delle gare cambiano (prima contava righe e includeva assenza/non valido).

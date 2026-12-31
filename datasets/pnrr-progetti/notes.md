@@ -132,3 +132,9 @@ snapshot); un CUP può avere più progetti (fino a 1.163 righe in un caso).
 - `mart_composizione_fase_iter` — **nuovo**: 26 righe, chiave `[fase_iter]`, `n_progetti`, `n_cup`, `tot_fin_pnrr`, `tot_fin_totale`, `quota_pct` sul numero di progetti. Clean: spazi doppi collassati (`ESECUZIONE INVESTIMENTI`); etichetta della fonte `Fase non disponibile` e valori vuoti/NULL → `NON DISPONIBILE` (11.675 progetti, 4,01%, 31,55 mld). Fasi top: COLLAUDO 34,95%, VERIFICA DI CONFORMITÀ/REGOLARE ESECUZIONE 23,41%, ESECUZIONE INVESTIMENTI 20,72%.
 - `mart_sintesi` — **nuovo** (KPI, riga singola, **senza PK**: deroga esplicita, non usare una misura come chiave): 291.398 progetti, 285.994 CUP, 171,32 mld PNRR, 234,18 mld totale.
 - **Cambi di contratto**: `n_progetti` prima era `COUNT(DISTINCT cup)` in `mart_missione`/`mart_stato_avanzamento`, ora conta le righe clean (CUP + codice_locale_progetto); `n_cup` è nuovo e non additivo. Dashboard in repo allineata a `COUNT(*)`. Test: `tests/test_mart_semantica.py`.
+
+## Dashboard MART-first (2026-12-31)
+
+- Aggiunti `mart_missione_sintesi` (grano `missione × descrizione_missione`, con `n_soggetti_attuatori`), `mart_stato_missione` (grano `missione × stato_avanzamento`) e `mart_scadenze` (record-level dei progetti con `data_fine_prevista`, 238.064 righe).
+- `mart_missione` espone `n_conclusi` per componente; `mart_missione`/`mart_stato_missione`/`mart_missione_sintesi` alimentano le pagine 01 e 03.
+- `required_tables` allineato a tutte le tabelle dichiarate (aggiunto `mart_stato_avanzamento`).

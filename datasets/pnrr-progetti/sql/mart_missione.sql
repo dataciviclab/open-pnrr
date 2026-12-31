@@ -12,6 +12,7 @@ SELECT
     ROUND(SUM(fin_totale)) AS tot_fin_totale,
     ROUND(AVG(fin_totale)) AS media_fin_totale,
     COUNT(DISTINCT soggetto_attuatore) AS n_soggetti_attuatori,
-    COUNT(DISTINCT cup_codice_settore) AS n_settori
+    COUNT(DISTINCT cup_codice_settore) AS n_settori,
+    SUM(CASE WHEN stato_avanzamento = 'Concluso' THEN 1 ELSE 0 END) AS n_conclusi
 FROM clean_input
 GROUP BY missione, descrizione_missione, componente, descrizione_componente

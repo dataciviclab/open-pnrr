@@ -44,7 +44,7 @@ def run_mart(sql_path: Path, columns: list[str], values: str) -> list[dict[str, 
 
 GARE_COLUMNS = [
     "data_pubblicazione_cig", "importo_complessivo_gara", "importo_aggiudicazione",
-    "cig", "cup", "cig_stato",
+    "cig", "cup", "cig_stato", "data_aggiudicazione_definitiva",
 ]
 
 
@@ -54,12 +54,12 @@ def test_mart_serie_anno_gare_deduplica_cig_ed_esclude_senza_cig_valido() -> Non
         GARE / "mart_serie_anno.sql",
         columns=GARE_COLUMNS,
         values=(
-            "(DATE '2024-03-01',1000,800,'CIG1','CUP1','valido'),"
-            "(DATE '2024-03-01',1000,800,'CIG1','CUP2','valido'),"
-            "(DATE '2024-09-01',500,200,'CIG2','CUP2','valido'),"
-            "(DATE '2023-01-01',400,100,NULL,'CUP3','assente'),"
-            "(DATE '2024-10-01',999,999,NULL,'CUP4','non_valido'),"
-            "(CAST(NULL AS DATE),2000,2000,'CIG3','CUP5','valido')"
+            "(DATE '2024-03-01',1000,800,'CIG1','CUP1','valido',DATE '2024-04-01'),"
+            "(DATE '2024-03-01',1000,800,'CIG1','CUP2','valido',DATE '2024-04-01'),"
+            "(DATE '2024-09-01',500,200,'CIG2','CUP2','valido',DATE '2024-09-15'),"
+            "(DATE '2023-01-01',400,100,NULL,'CUP3','assente',CAST(NULL AS DATE)),"
+            "(DATE '2024-10-01',999,999,NULL,'CUP4','non_valido',CAST(NULL AS DATE)),"
+            "(CAST(NULL AS DATE),2000,2000,'CIG3','CUP5','valido',CAST(NULL AS DATE))"
         ),
     )
     by_anno = {row["anno"]: row for row in rows}
@@ -77,11 +77,11 @@ def test_mart_sintesi_gare_deduplica_cig_e_conta_assenza_a_parte() -> None:
         GARE / "mart_sintesi.sql",
         columns=GARE_COLUMNS,
         values=(
-            "(DATE '2024-03-01',1000,800,'CIG1','CUP1','valido'),"
-            "(DATE '2024-03-01',1000,800,'CIG1','CUP2','valido'),"
-            "(DATE '2024-01-01',500,100,'CIG2','CUP2','valido'),"
-            "(DATE '2023-01-01',200,0,NULL,'CUP3','assente'),"
-            "(CAST(NULL AS DATE),1000,1000,NULL,'CUP4','non_valido')"
+            "(DATE '2024-03-01',1000,800,'CIG1','CUP1','valido',DATE '2024-04-01'),"
+            "(DATE '2024-03-01',1000,800,'CIG1','CUP2','valido',DATE '2024-04-01'),"
+            "(DATE '2024-01-01',500,100,'CIG2','CUP2','valido',DATE '2024-02-01'),"
+            "(DATE '2023-01-01',200,0,NULL,'CUP3','assente',CAST(NULL AS DATE)),"
+            "(CAST(NULL AS DATE),1000,1000,NULL,'CUP4','non_valido',CAST(NULL AS DATE))"
         ),
     )
     assert len(rows) == 1
@@ -97,6 +97,7 @@ def test_mart_sintesi_gare_deduplica_cig_e_conta_assenza_a_parte() -> None:
     assert row["n_righe_con_cig"] == 3
     assert row["n_righe_senza_cig"] == 1
     assert row["n_righe_cig_non_valido"] == 1
+    assert row["n_aggiudicate"] == 2
 
 
 @pytest.mark.contract
@@ -234,10 +235,11 @@ def test_mart_missione_conta_progetti_non_cup() -> None:
         columns=[
             "missione", "descrizione_missione", "componente", "descrizione_componente",
             "cup", "fin_pnrr", "fin_totale", "soggetto_attuatore", "cup_codice_settore",
+            "stato_avanzamento",
         ],
         values=(
-            "('M1','Desc','M1C1','Comp','CUP1',100,150,'SA1','01'),"
-            "('M1','Desc','M1C1','Comp','CUP1',50,80,'SA2','02')"
+            "('M1','Desc','M1C1','Comp','CUP1',100,150,'SA1','01','In Corso'),"
+            "('M1','Desc','M1C1','Comp','CUP1',50,80,'SA2','02','Concluso')"
         ),
     )
     assert len(rows) == 1
@@ -249,6 +251,7 @@ def test_mart_missione_conta_progetti_non_cup() -> None:
     assert row["media_fin_totale"] == pytest.approx(115.0)
     assert row["n_soggetti_attuatori"] == 2
     assert row["n_settori"] == 2
+    assert row["n_conclusi"] == 1
 
 
 @pytest.mark.contract

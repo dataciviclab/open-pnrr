@@ -78,9 +78,13 @@ mart:
       sql: "sql/mart_sintesi.sql"
     - name: "mart_composizione_fonte"
       sql: "sql/mart_composizione_fonte.sql"
+    - name: "mart_pagamenti_cup"
+      sql: "sql/mart_pagamenti_cup.sql"
   required_tables:
     - mart_submisura
+    - mart_sintesi
     - mart_composizione_fonte
+    - mart_pagamenti_cup
   validate:
     table_rules:
       mart_submisura:
@@ -98,6 +102,11 @@ mart:
         primary_key: [fonte]
         not_null: [fonte, importo_eur, quota_pct]
         min_rows: 10
+      mart_pagamenti_cup:
+        required_columns: [cup, codice_locale_progetto, codice_univoco_submisura, descrizione_submisura, finanziamento_pnrr, pagamento_pnrr, pagamento_totale]
+        primary_key: [cup, codice_locale_progetto, codice_univoco_submisura]
+        not_null: [cup, codice_univoco_submisura, descrizione_submisura]
+        min_rows: 150000
 
 validation:
   fail_on_error: true
