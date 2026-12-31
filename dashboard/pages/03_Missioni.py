@@ -2,19 +2,18 @@
 
 import plotly.express as px
 import streamlit as st
-from sources import fmt_eur, fmt_num, query_progetti
+from sources import (
+    componenti_missione,
+    fmt_eur,
+    fmt_num,
+    missioni_sintesi,
+    stato_missione,
+)
 
 st.title("🎯 Missioni PNRR")
 
 # ── Dati missione ────────────────────────────────────────────────
-miss = query_progetti("""
-    SELECT missione, descrizione_missione,
-           COUNT(*) AS n_progetti,
-           ROUND(SUM(fin_pnrr)) AS fin_pnrr,
-           ROUND(SUM(fin_totale)) AS fin_totale,
-           COUNT(DISTINCT soggetto_attuatore) AS n_soggetti
-    FROM clean_input GROUP BY 1, 2 ORDER BY 4 DESC
-""")
+miss = missioni_sintesi()
 
 # ── KPI totali ───────────────────────────────────────────────────
 k1, k2, k3 = st.columns(3)
@@ -56,17 +55,7 @@ st.divider()
 st.subheader("Dettaglio missione")
 missione_sel = st.selectbox("Seleziona missione", miss["descrizione_missione"].tolist())
 
-comp = query_progetti(f"""
-    SELECT componente, descrizione_componente,
-           COUNT(*) AS n_progetti,
-           ROUND(SUM(fin_pnrr)) AS fin_pnrr,
-           ROUND(SUM(fin_totale)) AS fin_totale,
-           COUNT(DISTINCT soggetto_attuatore) AS n_soggetti,
-           SUM(CASE WHEN stato_avanzamento = 'Concluso' THEN 1 ELSE 0 END) AS conclusi
-    FROM clean_input
-    WHERE descrizione_missione = '{missione_sel.replace("'", "''")}'
-    GROUP BY 1, 2 ORDER BY 4 DESC
-""")
+comp = componenti_missione(missione_sel)
 
 k1, k2, k3 = st.columns(3)
 k1.metric("Componenti", fmt_num(len(comp)))
@@ -88,14 +77,7 @@ st.divider()
 
 # ── Stato avanzamento per missione ────────────────────────────────
 st.subheader(f"Stato avanzamento — {missione_sel}")
-stato = query_progetti(f"""
-    SELECT stato_avanzamento,
-           COUNT(*) AS n_progetti,
-           ROUND(SUM(fin_pnrr)) AS fin_pnrr
-    FROM clean_input
-    WHERE descrizione_missione = '{missione_sel.replace("'", "''")}'
-    GROUP BY 1 ORDER BY 3 DESC
-""")
+stato = stato_missione(missione_sel)
 
 col1, col2 = st.columns(2)
 with col1:

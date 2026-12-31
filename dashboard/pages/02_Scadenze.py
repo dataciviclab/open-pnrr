@@ -1,8 +1,9 @@
 """Scadenze — Maturity wall dei progetti PNRR."""
 
-import streamlit as st
+import pandas as pd
 import plotly.graph_objects as go
-from sources import query_progetti, fmt_eur, fmt_num
+import streamlit as st
+from sources import fmt_eur, fmt_num, scadenze_progetti
 
 st.title("⏰ Scadenze PNRR")
 
@@ -25,20 +26,21 @@ with col2:
 
 days = HORIZON_MAP[horizon_label]
 
-# ── Query scadenze ───────────────────────────────────────────────
-scadenze = query_progetti(f"""
-    SELECT
-        cup, titolo_progetto, missione, descrizione_missione,
-        stato_avanzamento, data_fine_prevista, data_fine_effettiva,
-        ROUND(fin_pnrr) AS fin_pnrr, ROUND(fin_totale) AS fin_totale,
-        soggetto_attuatore
-    FROM clean_input
-    WHERE data_fine_prevista IS NOT NULL
-      AND data_fine_prevista >= CURRENT_DATE
-      AND data_fine_prevista <= CURRENT_DATE + INTERVAL '{days}' DAY
-      AND missione IN ({','.join(repr(m) for m in missione_filter)})
-    ORDER BY data_fine_prevista
-""")
+# ── Scadenze da MART ─────────────────────────────────────────────
+today = pd.Timestamp.today().normalize()
+fine = today + pd.Timedelta(days=days)
+scadenze = scadenze_progetti()
+if missione_filter:
+    scadenze = (
+        scadenze[
+            scadenze["data_fine_prevista"].between(today, fine)
+            & scadenze["missione"].isin(missione_filter)
+        ]
+        .sort_values("data_fine_prevista")
+        .reset_index(drop=True)
+    )
+else:
+    scadenze = scadenze.iloc[0:0]
 
 if scadenze.empty:
     st.warning("Nessun progetto in scadenza nel periodo selezionato.")

@@ -2,21 +2,20 @@
 
 import plotly.express as px
 import streamlit as st
-from sources import fmt_eur, fmt_num, query_gare, query_pagamenti, query_progetti
+from sources import (
+    fmt_eur,
+    fmt_num,
+    kpi_gare,
+    kpi_pagamenti,
+    kpi_progetti,
+    missioni_sintesi,
+    stato_progetti,
+)
 
 st.title("📊 Panoramica PNRR")
 
 # ── KPI principali ────────────────────────────────────────────────
-kpi = query_progetti("""
-    SELECT
-        COUNT(*) AS n_progetti,
-        ROUND(SUM(fin_pnrr)) AS fin_pnrr,
-        ROUND(SUM(fin_totale)) AS fin_totale,
-        SUM(CASE WHEN stato_avanzamento = 'Concluso' THEN 1 ELSE 0 END) AS conclusi,
-        SUM(CASE WHEN stato_avanzamento = 'In Corso' THEN 1 ELSE 0 END) AS in_corso,
-        SUM(CASE WHEN data_fine_prevista IS NOT NULL THEN 1 ELSE 0 END) AS con_scadenza
-    FROM clean_input
-""").iloc[0]
+kpi = kpi_progetti()
 
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("Progetti totali", fmt_num(int(kpi["n_progetti"])))
@@ -28,13 +27,7 @@ st.divider()
 
 # ── Pagamenti ─────────────────────────────────────────────────────
 st.subheader("Assorbimento fondi")
-pag = query_pagamenti("""
-    SELECT
-        ROUND(SUM(finanziamento_pnrr)) AS fin_pnrr,
-        ROUND(SUM(pagamento_pnrr)) AS pag_pnrr,
-        ROUND(SUM(pagamento_pnrr) / NULLIF(SUM(finanziamento_pnrr), 0) * 100, 1) AS tasso_pct
-    FROM clean_input
-""").iloc[0]
+pag = kpi_pagamenti()
 
 k1, k2, k3 = st.columns(3)
 k1.metric("Finanziato PNRR", fmt_eur(pag["fin_pnrr"]))
@@ -47,30 +40,23 @@ st.divider()
 
 # ── Gare ──────────────────────────────────────────────────────────
 st.subheader("Gare PNRR")
-gare = query_gare("""
-    SELECT
-        COUNT(*) AS n_gare,
-        SUM(CASE WHEN importo_aggiudicazione IS NOT NULL THEN 1 ELSE 0 END) AS aggiudicate,
-        ROUND(SUM(COALESCE(importo_aggiudicazione, 0))) AS tot_agg,
-        ROUND(SUM(COALESCE(importo_complessivo_gara, 0))) AS tot_gara
-    FROM clean_input
-""").iloc[0]
+gare = kpi_gare()
 
 k1, k2, k3, k4 = st.columns(4)
-k1.metric("Gare pubblicate", fmt_num(int(gare["n_gare"])))
-k2.metric("Aggiudicate", fmt_num(int(gare["aggiudicate"])))
+k1.metric("Gare (CIG validi)", fmt_num(gare["n_gare"]))
+k2.metric("Aggiudicate", fmt_num(gare["n_aggiudicate"]))
 k3.metric("Importo gare", fmt_eur(gare["tot_gara"]))
 k4.metric("Importo aggiudicato", fmt_eur(gare["tot_agg"]))
+st.caption(
+    "Gare = CIG validi distinti; righe senza CIG valido escluse "
+    "(dettaglio in `mart_assenza_cig`)."
+)
 
 st.divider()
 
 # ── Stato avanzamento ─────────────────────────────────────────────
 st.subheader("Stato di avanzamento progetti")
-stato = query_progetti("""
-    SELECT stato_avanzamento, COUNT(*) AS n_progetti,
-           ROUND(SUM(fin_pnrr)) AS fin_pnrr
-    FROM clean_input GROUP BY 1 ORDER BY 3 DESC
-""")
+stato = stato_progetti()
 
 col1, col2 = st.columns(2)
 with col1:
@@ -89,12 +75,7 @@ st.divider()
 
 # ── Top missioni ──────────────────────────────────────────────────
 st.subheader("Top missioni per finanziamento")
-miss = query_progetti("""
-    SELECT missione, descrizione_missione,
-           COUNT(*) AS n_progetti,
-           ROUND(SUM(fin_pnrr)) AS fin_pnrr
-    FROM clean_input GROUP BY 1, 2 ORDER BY 4 DESC
-""")
+miss = missioni_sintesi()[["missione", "descrizione_missione", "n_progetti", "fin_pnrr"]]
 
 # Adatta unità al range dei dati
 max_val = miss["fin_pnrr"].max()

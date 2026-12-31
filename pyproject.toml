@@ -45,4 +45,5 @@ markers = [
     "smoke: contratto mart su parquet locali (skip se assenti)",
     "contract: contratto dei mart e del clean su fixture",
     "regression: regressione su logica dei mart e del clean",
+    "policy: regola Lab da non regredire",
 ]

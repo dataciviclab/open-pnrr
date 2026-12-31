@@ -88,11 +88,15 @@ mart:
       sql: "sql/mart_sintesi.sql"
     - name: "mart_assenza_cig"
       sql: "sql/mart_assenza_cig.sql"
+    - name: "mart_top_gare"
+      sql: "sql/mart_top_gare.sql"
   required_tables:
     - mart_submisura
+    - mart_procedura
     - mart_serie_anno
     - mart_sintesi
     - mart_assenza_cig
+    - mart_top_gare
   validate:
     table_rules:
       mart_submisura:
@@ -111,15 +115,20 @@ mart:
         not_null: [anno, n_gare, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione]
         min_rows: 15
       mart_sintesi:
-        required_columns: [n_gare, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione, pct_aggiudicazione, min_data_pubblicazione, max_data_pubblicazione, n_righe_clean, n_righe_con_cig, n_righe_senza_cig, n_righe_cig_non_valido]
+        required_columns: [n_gare, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione, pct_aggiudicazione, min_data_pubblicazione, max_data_pubblicazione, n_righe_clean, n_righe_con_cig, n_righe_senza_cig, n_righe_cig_non_valido, n_aggiudicate]
         # tabella a riga singola: nessuna chiave naturale (deroga documentata in notes.md)
-        not_null: [n_gare, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione, n_righe_clean, n_righe_con_cig, n_righe_senza_cig, n_righe_cig_non_valido]
+        not_null: [n_gare, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione, n_righe_clean, n_righe_con_cig, n_righe_senza_cig, n_righe_cig_non_valido, n_aggiudicate]
         min_rows: 1
       mart_assenza_cig:
         required_columns: [cig_stato, codice_motivo_assenza_cig, descrizione_motivo_assenza_cig, n_righe, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione]
         primary_key: [cig_stato, codice_motivo_assenza_cig]
         not_null: [cig_stato, codice_motivo_assenza_cig, n_righe, n_cup, tot_importo_complessivo, tot_importo_aggiudicazione]
         min_rows: 10
+      mart_top_gare:
+        required_columns: [rank, cup, cig, oggetto_principale_contratto, descrizione_procedura_aggiudicazione, importo_complessivo_gara, importo_aggiudicazione, data_pubblicazione_cig, data_aggiudicazione_definitiva]
+        primary_key: [rank]
+        not_null: [rank, cig]
+        min_rows: 1
 
 validation:
   fail_on_error: true

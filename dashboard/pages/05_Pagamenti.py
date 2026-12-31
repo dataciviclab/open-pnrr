@@ -1,20 +1,19 @@
 """Pagamenti — Assorbimento fondi PNRR per missione."""
 
-import streamlit as st
 import plotly.express as px
-from sources import query_pagamenti, fmt_eur, fmt_num
+import streamlit as st
+from sources import (
+    fmt_eur,
+    fmt_num,
+    kpi_pagamenti,
+    pagamenti_dettaglio,
+    pagamenti_submisura,
+)
 
 st.title("💰 Pagamenti PNRR")
 
 # ── KPI totali ───────────────────────────────────────────────────
-sintesi = query_pagamenti("""
-    SELECT
-        ROUND(SUM(finanziamento_pnrr)) AS fin_pnrr,
-        ROUND(SUM(pagamento_pnrr)) AS pag_pnrr,
-        ROUND(SUM(pagamento_pnrr) / NULLIF(SUM(finanziamento_pnrr), 0) * 100, 1) AS tasso_pct,
-        COUNT(DISTINCT cup) AS n_progetti
-    FROM clean_input
-""").iloc[0]
+sintesi = kpi_pagamenti()
 
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("Progetti con pagamenti", fmt_num(int(sintesi["n_progetti"])))
@@ -28,18 +27,7 @@ st.divider()
 
 # ── Per submisura (top 15) ───────────────────────────────────────
 st.subheader("Per submisura (top 15 per finanziamento)")
-sub = query_pagamenti("""
-    SELECT codice_univoco_submisura, descrizione_submisura,
-           COUNT(DISTINCT cup) AS n_progetti,
-           ROUND(SUM(finanziamento_pnrr)) AS fin_pnrr,
-           ROUND(SUM(pagamento_pnrr)) AS pag_pnrr,
-           ROUND(SUM(pagamento_pnrr) / NULLIF(SUM(finanziamento_pnrr), 0) * 100, 1) AS tasso_pct
-    FROM clean_input
-    GROUP BY 1, 2
-    HAVING SUM(finanziamento_pnrr) > 0
-    ORDER BY 4 DESC
-    LIMIT 15
-""")
+sub = pagamenti_submisura()
 
 # Adatta unità al range dei dati
 max_val = sub["fin_pnrr"].max()
@@ -79,14 +67,7 @@ st.divider()
 st.subheader("Dettaglio submisura")
 sub_sel = st.selectbox("Seleziona submisura", sub["descrizione_submisura"].tolist())
 
-det = query_pagamenti(f"""
-    SELECT cup, finanziamento_pnrr, pagamento_pnrr,
-           ROUND(pagamento_pnrr / NULLIF(finanziamento_pnrr, 0) * 100, 1) AS tasso_pct
-    FROM clean_input
-    WHERE descrizione_submisura = '{sub_sel.replace("'", "''")}'
-      AND finanziamento_pnrr > 0
-    ORDER BY pagamento_pnrr DESC
-""")
+det = pagamenti_dettaglio(sub_sel)
 
 k1, k2, k3 = st.columns(3)
 k1.metric("Progetti", fmt_num(len(det)))

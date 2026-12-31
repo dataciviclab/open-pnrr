@@ -57,3 +57,9 @@ Verifica su run completo (`toolkit run`: raw → clean → mart) del 2026-12-21:
 - **Cambi di contratto**: `n_progetti_con_pagamenti` prima contava tutti i CUP, ora solo quelli con pagamento > 0; `mart_sintesi` senza PK tecnica.
 - Caveat per DE: il loader attuale della pagina `pnrr-pagamenti` somma solo Stato/UE/FPOP/Regione/Privato/Altro e **omette PNRR** (composizione su ~13,8 mld invece di 138,0 mld): al passaggio a `mart_composizione_fonte` includere PNRR. `pagamento_stato` e `pagamento_stato_bilancio`/`foi` sono voci distinte (non vanno sommate come se `stato` le contenesse).
 - Regole nuove: `not_null` su chiavi/colonne non nullable di `mart_submisura`/`mart_sintesi`, `required_columns`/`primary_key`/`not_null`/`min_rows` 10 su `mart_composizione_fonte`. Test: `tests/test_mart_semantica.py`.
+
+## Dashboard MART-first (2026-12-31)
+
+- Nuovo `mart_pagamenti_cup` (grano `cup × codice_locale_progetto × codice_univoco_submisura`, record-level per il dettaglio della pagina 05).
+- `required_tables` allineato a tutte le tabelle dichiarate (aggiunto `mart_sintesi`).
+- Pagine 01 e 05 leggono `mart_sintesi`/`mart_submisura`; il dettaglio submisura legge `mart_pagamenti_cup`.

@@ -1,38 +1,34 @@
 """Gare — Funnel e analisi delle gare PNRR."""
 
-import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
-from sources import query_gare, fmt_num
+import streamlit as st
+from sources import fmt_num, gare_procedura, kpi_gare, top_gare
 
 st.title("📋 Gare PNRR")
 
 # ── Funnel ────────────────────────────────────────────────────────
-gare = query_gare("""
-    SELECT
-        COUNT(*) AS totale,
-        SUM(CASE WHEN cig IS NOT NULL THEN 1 ELSE 0 END) AS con_cig,
-        SUM(CASE WHEN importo_aggiudicazione IS NOT NULL THEN 1 ELSE 0 END) AS aggiudicate,
-        ROUND(SUM(COALESCE(importo_complessivo_gara, 0))) AS tot_importo_gara,
-        ROUND(SUM(COALESCE(importo_aggiudicazione, 0))) AS tot_importo_agg
-    FROM clean_input
-""").iloc[0]
+gare = kpi_gare()
 
 k1, k2, k3, k4 = st.columns(4)
-k1.metric("Gare totali", fmt_num(int(gare["totale"])))
-k2.metric("Con CIG", fmt_num(int(gare["con_cig"])))
-k3.metric("Aggiudicate", fmt_num(int(gare["aggiudicate"])))
-rapporto = (gare["tot_importo_agg"] / gare["tot_importo_gara"] * 100) if gare["tot_importo_gara"] else 0
-k4.metric("Rapporto agg./gara", f"{rapporto:.1f}%")
+k1.metric("Righe pubblicate", fmt_num(gare["n_righe"]))
+k2.metric("Con CIG valido", fmt_num(gare["n_con_cig"]))
+k3.metric("Gare distinte", fmt_num(gare["n_gare"]))
+k4.metric("Rapporto agg./gara", f"{gare['pct_aggiudicazione']:.1f}%")
+
+st.caption(
+    "Le righe senza CIG valido (assenza per legge o CIG non valido) restano "
+    "fuori dalle gare: dettaglio in `mart_assenza_cig`."
+)
 
 st.divider()
 
 # ── Funnel chart ──────────────────────────────────────────────────
 st.subheader("Funnel gare")
 funnel_data = [
-    ("Pubblicate", int(gare["totale"])),
-    ("Con CIG", int(gare["con_cig"])),
-    ("Aggiudicate", int(gare["aggiudicate"])),
+    ("Righe pubblicate", int(gare["n_righe"])),
+    ("Con CIG valido", int(gare["n_con_cig"])),
+    ("Gare distinte (CIG)", int(gare["n_gare"])),
 ]
 fig = go.Figure(go.Funnel(
     y=[f[0] for f in funnel_data],
@@ -47,15 +43,7 @@ st.divider()
 
 # ── Per procedura aggiudicazione ──────────────────────────────────
 st.subheader("Per procedura di aggiudicazione")
-proc = query_gare("""
-    SELECT descrizione_procedura_aggiudicazione,
-           COUNT(*) AS n_gare,
-           ROUND(SUM(COALESCE(importo_aggiudicazione, 0))) AS importo_agg
-    FROM clean_input
-    GROUP BY 1 HAVING COUNT(*) >= 10
-    ORDER BY importo_agg DESC
-    LIMIT 10
-""")
+proc = gare_procedura()
 
 # Trunca nomi lunghi per il grafico
 proc_chart = proc.copy()
@@ -98,17 +86,7 @@ st.divider()
 
 # ── Top 20 gare per importo ──────────────────────────────────────
 st.subheader("Top 20 gare per importo")
-top = query_gare("""
-    SELECT cup, cig, oggetto_principale_contratto,
-           descrizione_procedura_aggiudicazione,
-           ROUND(importo_complessivo_gara) AS imp_gara,
-           ROUND(importo_aggiudicazione) AS imp_agg,
-           data_pubblicazione_cig, data_aggiudicazione_definitiva
-    FROM clean_input
-    WHERE importo_aggiudicazione IS NOT NULL
-    ORDER BY importo_aggiudicazione DESC
-    LIMIT 20
-""")
+top = top_gare()
 
 st.dataframe(
     top.rename(columns={
