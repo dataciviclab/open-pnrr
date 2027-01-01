@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-pnrr",
   "source_repo": "dataciviclab/open-pnrr",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "gcs": {
     "clean": "year",
     "prefix": "open-pnrr/"
@@ -122,7 +122,7 @@
         "pinqua__mart_pinqua_fisico"
       ],
       "last_run": {
-        "at": "2026-12-29T18:53:28.232421+00:00",
+        "at": "2027-01-01T14:35:35.960810+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -270,7 +270,7 @@
         "pnrr_avanzamento_indicatori__mart_per_submisura"
       ],
       "last_run": {
-        "at": "2026-12-31T13:58:50.747671+00:00",
+        "at": "2027-01-01T14:34:05.445412+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -414,7 +414,7 @@
         "pnrr_gare__mart_top_gare"
       ],
       "last_run": {
-        "at": "2026-12-31T13:58:55.954555+00:00",
+        "at": "2027-01-01T14:34:10.808763+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -527,7 +527,7 @@
         "pnrr_indicatori_target__mart_per_indicatore"
       ],
       "last_run": {
-        "at": "2026-12-31T13:59:12.881126+00:00",
+        "at": "2027-01-01T14:34:25.515194+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -677,7 +677,7 @@
         "pnrr_pagamenti__mart_pagamenti_cup"
       ],
       "last_run": {
-        "at": "2026-12-31T13:59:27.327748+00:00",
+        "at": "2027-01-01T14:34:38.784145+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1034,7 +1034,7 @@
         "pnrr_progetti__mart_scadenze"
       ],
       "last_run": {
-        "at": "2026-12-31T13:59:47.054275+00:00",
+        "at": "2027-01-01T14:34:55.379775+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1155,7 +1155,7 @@
         "pnrr_quadro_finanziario__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-31T14:00:23.693766+00:00",
+        "at": "2027-01-01T14:35:29.445151+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1273,7 +1273,7 @@
         "pnrr_tag_clima_digitale__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-29T18:53:25.654130+00:00",
+        "at": "2027-01-01T14:35:33.468901+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
